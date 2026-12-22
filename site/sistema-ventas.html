@@ -4,56 +4,52 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Conoce NovaSphere Commerce: una demostración de cotización conversacional, catálogo de productos, consulta de existencias y flujo de compra." />
-  <meta name="theme-color" content="#f8fafc" />
+  <meta name="theme-color" content="#ede7de" />
   <title>Sistema de ventas — NovaSphere Commerce</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/novasphere-logo.svg" />
-  <link rel="stylesheet" href="styles.css?v=nav-refresh-20261113" />
+  <link rel="stylesheet" href="styles.css?v=editorial-2026" />
   <style>
-    .sales-hero {
+    .sales-hero-wrap { padding: 20px 24px 48px; }
+    .sales-stage {
       position: relative;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 56px 40px 44px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
       overflow: hidden;
-      padding: 142px 24px 80px;
-      background:
-        radial-gradient(ellipse at 86% 12%, rgba(59,130,246,.16), transparent 40%),
-        radial-gradient(ellipse at 14% 82%, rgba(16,185,129,.1), transparent 38%),
-        var(--bg);
       text-align: center;
+      background:
+        radial-gradient(ellipse 65% 75% at 85% 20%, rgba(196, 164, 124, 0.34), rgba(140, 107, 67, 0.1) 50%, transparent 74%),
+        radial-gradient(ellipse 50% 60% at 15% 20%, rgba(255, 255, 255, 0.92), transparent 65%),
+        linear-gradient(130deg, #f7f3ec 0%, #ede6da 55%, #e2d8c9 100%);
+      box-shadow: 0 30px 75px rgba(38, 29, 20, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
-    .sales-hero-content { position: relative; z-index: 1; width: min(100%, 980px); margin: 0 auto; }
-    .sales-hero .hero-subtitle { max-width: 780px; }
-    .sales-logo {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 20px;
-      filter: drop-shadow(0 10px 24px rgba(37,99,235,.2));
-    }
+    .sales-hero-content { position: relative; z-index: 1; width: min(100%, 900px); margin: 0 auto; }
+    .sales-logo { width: 54px; height: 54px; margin: 0 auto 18px; filter: drop-shadow(0 10px 22px rgba(30, 27, 24, 0.16)); }
     .sales-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .sales-actions .btn-secondary { display: inline-flex; align-items: center; justify-content: center; }
-    .sales-overview, .sales-details, .sales-demo-note {
-      margin-top: 58px;
-      padding: clamp(24px, 4vw, 40px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: rgba(255,255,255,.84);
-      box-shadow: 0 16px 40px rgba(15,23,42,.06);
-    }
     .sales-overview {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
       align-items: center;
-      gap: clamp(24px, 5vw, 56px);
-      border-color: rgba(59,130,246,.16);
-      background:
-        radial-gradient(ellipse at 100% 0, rgba(34,211,238,.09), transparent 44%),
-        linear-gradient(140deg, #fff, #f3f8ff);
+      gap: clamp(24px, 5vw, 52px);
+      padding: clamp(26px, 4vw, 44px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      background: rgba(255, 252, 247, 0.82);
+      box-shadow: var(--shadow-soft);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
     }
     .sales-overview h2, .sales-details-heading h2 {
       margin-bottom: 12px;
-      font: 700 clamp(25px, 3vw, 34px)/1.15 'Space Grotesk', sans-serif;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 600;
+      line-height: 1.1;
     }
     .sales-overview p, .sales-details-heading p { color: var(--text-secondary); }
     .sales-points { display: grid; gap: 12px; }
@@ -63,59 +59,49 @@
       align-items: center;
       gap: 12px;
       padding: 14px;
-      border: 1px solid rgba(59,130,246,.12);
-      border-radius: 14px;
-      background: rgba(255,255,255,.8);
+      border: 1px solid rgba(30, 27, 24, 0.08);
+      border-radius: 16px;
+      background: #faf7f2;
     }
     .sales-point span {
       display: grid;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       place-items: center;
-      border-radius: 11px;
-      color: #0369a1;
-      background: linear-gradient(145deg, rgba(34,211,238,.14), rgba(59,130,246,.12));
-      font-size: 13px;
-      font-weight: 800;
+      border-radius: 10px;
+      color: #faf7f2;
+      background: var(--espresso);
+      font-size: 12px;
+      font-weight: 700;
     }
-    .sales-point p { color: #334155; font-size: 13px; font-weight: 600; }
-    .sales-video-section { padding-top: 64px; }
-    .sales-video-frame {
-      overflow: hidden;
-      width: min(100%, 1080px);
-      margin: 28px auto 0;
-      border: 1px solid rgba(255,255,255,.92);
-      border-radius: 22px;
-      background: #0b1220;
-      box-shadow: 0 24px 70px rgba(15,23,42,.2);
-    }
-    .sales-video-frame video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1918 / 944;
-      background: #0b1220;
-      object-fit: contain;
-    }
-    .sales-video-note, .sales-demo-note p { color: var(--text-muted); font-size: 13px; }
-    .sales-video-note { margin: 12px auto 0; text-align: center; }
-    .sales-section-heading { max-width: 780px; margin: 0 auto 34px; text-align: center; }
+    .sales-point p { color: var(--espresso); font-size: 13px; font-weight: 600; }
+    .sales-section-heading { max-width: 780px; margin: 0 auto 38px; text-align: center; }
     .sales-section-heading h2 {
       margin-bottom: 12px;
-      font: 700 clamp(28px, 4vw, 40px)/1.15 'Space Grotesk', sans-serif;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 500;
+      line-height: 1.08;
     }
     .sales-section-heading p { color: var(--text-secondary); }
-    .sales-feature-grid, .sales-steps, .sales-benefits, .sales-capabilities {
+    .sales-feature-grid, .sales-benefits, .sales-capabilities {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
+    .sales-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
     .sales-feature-card, .sales-step, .sales-benefit, .sales-capability {
       height: 100%;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--bg-card);
-      box-shadow: 0 12px 30px rgba(15,23,42,.05);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 22px;
+      background: rgba(255, 252, 247, 0.82);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sales-feature-card:hover, .sales-step:hover, .sales-benefit:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
     }
     .sales-feature-icon {
       display: grid;
@@ -124,94 +110,116 @@
       margin-bottom: 16px;
       place-items: center;
       border-radius: 13px;
-      background: rgba(59,130,246,.11);
-      font-size: 22px;
+      background: rgba(140, 107, 67, 0.14);
+      font-size: 20px;
     }
-    .sales-feature-card h3, .sales-benefit h3, .sales-capability h3 {
+    .sales-feature-card h3, .sales-benefit h3, .sales-capability h3, .sales-step h3 {
       margin-bottom: 8px;
-      font: 700 18px 'Space Grotesk', sans-serif;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.15;
     }
     .sales-feature-card p, .sales-benefit p, .sales-capability p, .sales-step p {
       color: var(--text-secondary);
       font-size: 14px;
     }
-    .sales-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .sales-step-number {
       display: grid;
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       margin-bottom: 14px;
       place-items: center;
       border-radius: 50%;
-      color: #fff;
-      background: linear-gradient(135deg, var(--blue), var(--green));
-      font-size: 18px;
+      color: #faf7f2;
+      background: var(--espresso);
+      font-size: 15px;
       font-weight: 700;
     }
-    .sales-step h3 { margin-bottom: 8px; font: 700 16px 'Space Grotesk', sans-serif; }
-    .sales-details-heading { max-width: 800px; margin: 0 auto 30px; text-align: center; }
-    .sales-subheading { margin: 34px 0 14px; font: 700 20px 'Space Grotesk', sans-serif; }
+    .sales-video-frame {
+      overflow: hidden;
+      width: min(100%, 1060px);
+      margin: 28px auto 0;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 26px;
+      background: #161412;
+      box-shadow: 0 24px 64px rgba(28, 25, 23, 0.22);
+    }
+    .sales-video-frame video { display: block; width: 100%; aspect-ratio: 1918 / 944; object-fit: contain; }
+    .sales-video-note { margin: 12px auto 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+    .sales-details {
+      padding: clamp(26px, 4vw, 44px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      background: rgba(255, 252, 247, 0.82);
+      box-shadow: var(--shadow-soft);
+    }
+    .sales-details-heading { max-width: 780px; margin: 0 auto 30px; text-align: center; }
+    .sales-subheading {
+      margin: 34px 0 16px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+    }
     .sales-investment {
-      margin-top: 24px;
+      margin-top: 26px;
       padding: 22px;
-      border: 1px solid rgba(59,130,246,.14);
+      border-left: 4px solid var(--bronze);
       border-radius: 16px;
-      background: linear-gradient(100deg, rgba(34,211,238,.08), rgba(59,130,246,.07), rgba(16,185,129,.06));
+      background: rgba(140, 107, 67, 0.08);
     }
-    .sales-investment h3 { margin-bottom: 8px; font: 700 18px 'Space Grotesk', sans-serif; }
-    .sales-investment p { color: var(--text-secondary); }
+    .sales-investment h3 { margin-bottom: 6px; font-family: var(--font-display); font-size: 24px; font-weight: 600; }
+    .sales-investment p { color: var(--text-secondary); font-size: 14.5px; }
     .sales-demo-note {
-      border-color: rgba(217,119,6,.22);
-      background: #fffbeb;
-      box-shadow: none;
+      margin-top: 28px;
+      padding: 26px;
+      border: 1px solid rgba(140, 107, 67, 0.25);
+      border-radius: 22px;
+      background: rgba(255, 250, 240, 0.85);
     }
-    .sales-demo-note h2 { margin-bottom: 8px; font: 700 20px 'Space Grotesk', sans-serif; }
-    .sales-demo-note p { color: #78350f; font-size: 14px; }
-    .sales-demo-link { display: inline-flex; margin-top: 14px; font-weight: 700; }
-    .sales-contact { margin-top: 58px; }
+    .sales-demo-note h2 { margin-bottom: 8px; font-family: var(--font-display); font-size: 26px; font-weight: 600; }
+    .sales-demo-note p { color: var(--text-secondary); font-size: 14px; }
+    .sales-demo-link { display: inline-flex; margin-top: 14px; font-weight: 700; color: var(--espresso); }
+    .sales-demo-link:hover { color: var(--bronze); }
     .sales-contact {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 28px;
-      padding: 32px;
-      border-radius: 22px;
-      color: #fff;
-      background: linear-gradient(130deg, #172554, #1d4ed8 62%, #059669);
-      box-shadow: 0 20px 48px rgba(37,99,235,.2);
+      margin-top: 40px;
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: 28px;
+      color: #faf7f2;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(196, 164, 124, 0.28), transparent 50%),
+        linear-gradient(130deg, #1e1b18, #2f2923);
+      box-shadow: 0 24px 52px rgba(28, 25, 23, 0.22);
     }
-    .sales-contact h2 { margin-bottom: 10px; font: 700 24px 'Space Grotesk', sans-serif; }
-    .sales-contact p { max-width: 700px; color: rgba(255,255,255,.86); }
+    .sales-contact h2 { margin-bottom: 10px; font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 38px); font-weight: 500; }
+    .sales-contact p { max-width: 680px; color: rgba(250, 247, 242, 0.82); }
     .sales-contact .contact-note { margin-top: 10px; font-size: 14px; }
-    .sales-contact .contact-note a { color: #fff; }
+    .sales-contact .contact-note a { color: #e7d3b7; text-decoration: underline; }
     .sales-contact .btn-contact {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      color: #172554;
-      background: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      color: var(--espresso);
+      background: #faf7f2;
       font-weight: 700;
-      text-align: center;
-      transition: transform .2s ease, box-shadow .2s ease;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .sales-contact .btn-contact:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15,23,42,.2); }
-    .sales-footer { padding: 32px 24px 64px; color: var(--text-muted); text-align: center; }
-    .sales-footer a { color: var(--text-secondary); }
-    @media (max-width: 900px) {
-      .sales-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 700px) {
-      .sales-hero { padding: 126px 20px 68px; }
-      .sales-overview { grid-template-columns: 1fr; }
-      .sales-video-section { padding-top: 42px; }
-      .sales-video-frame { border-radius: 14px; }
-      .sales-feature-grid, .sales-steps, .sales-benefits, .sales-capabilities { grid-template-columns: 1fr; }
-      .sales-actions { flex-direction: column; align-items: center; }
-      .sales-actions > * { width: min(100%, 320px); }
-      .sales-contact { grid-template-columns: 1fr; padding: 26px; }
+    .sales-contact .btn-contact:hover { transform: translateY(-2px); background: #e7dfd3; }
+    @media (max-width: 960px) { .sales-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 780px) {
+      .sales-hero-wrap { padding: 12px 14px 36px; }
+      .sales-stage { padding: 28px 18px; border-radius: 24px; }
+      .sales-overview, .sales-feature-grid, .sales-steps, .sales-benefits, .sales-capabilities, .sales-contact { grid-template-columns: 1fr; }
+      .sales-contact { text-align: center; }
       .sales-contact .btn-contact { width: 100%; }
     }
   </style>
@@ -222,49 +230,58 @@
       <a href="index.html" class="logo" aria-label="NovaSphere, inicio">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40">
-            <rect x="1" y="1" width="38" height="38" rx="13" fill="currentColor"/>
-            <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#fff"/>
-            <circle cx="31" cy="9" r="3" fill="#a5f3fc"/>
+            <rect x="1" y="1" width="38" height="38" rx="12" fill="currentColor"/>
+            <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#faf7f2"/>
+            <circle cx="31" cy="9" r="3" fill="#c4a47c"/>
           </svg>
         </span>
         <span>Nova<span class="brand-light">Sphere</span></span>
       </a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
       <nav class="nav-links" id="main-nav" aria-label="Navegación principal">
-        <a href="index.html#inicio">Somos desarrolladores de software</a>
-        <a href="index.html#nosotros">Nuestro enfoque</a>
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#nosotros">Enfoque</a>
         <a href="index.html#servicios">Soluciones</a>
-        <details class="nav-dropdown">
+        <details class="nav-dropdown" id="systemsDropdown">
           <summary aria-haspopup="true">Sistemas</summary>
           <div class="nav-dropdown-menu">
             <a href="sistema-entrega.html">Sistema de entrega</a>
             <a href="sistema-ventas.html" aria-current="page">Sistema de ventas</a>
           </div>
         </details>
-        <a href="index.html#como-trabajamos">Cómo trabajamos</a>
+        <a href="index.html#como-trabajamos">Proceso</a>
       </nav>
-      <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20de%20mi%20proyecto" target="_blank" rel="noopener noreferrer">Hablemos <span aria-hidden="true">↗</span></a>
+      <div class="nav-right-actions">
+        <a class="nav-icon-btn" href="index.html#diseno" title="Explorar estilos visuales" aria-label="Explorar estilos visuales">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Consulta%20sobre%20NovaSphere%20Commerce" target="_blank" rel="noopener noreferrer">
+          <span>Hablemos</span>
+          <span class="nav-cta-circle" aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="sales-hero">
-      <div class="sales-hero-content">
-        <svg class="sales-logo" viewBox="0 0 40 40" aria-hidden="true">
-          <defs><linearGradient id="sales-logo-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3987ff"/><stop offset="1" stop-color="#624de6"/></linearGradient></defs>
-          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#sales-logo-gradient)"/>
-          <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#fff"/>
-          <circle cx="31" cy="9" r="3" fill="#a3e635"/>
-        </svg>
-        <p class="hero-eyebrow">NovaSphere Commerce · Sistema de ventas</p>
-        <h1 class="hero-title">Cada consulta puede avanzar.<br /><span class="gradient-text">Del catálogo a la compra.</span></h1>
-        <p class="hero-subtitle">
-          Una propuesta para atender consultas de productos con información de catálogo,
-          verificar existencias y acompañar al cliente en el proceso de cotización y compra.
-        </p>
-        <div class="sales-actions">
-          <a href="#funciones" class="btn-primary">Conocer las funciones</a>
-          <a href="demo-sistema-ventas.html" class="btn-secondary">Probar demostración interactiva</a>
+    <section class="sales-hero-wrap">
+      <div class="sales-stage">
+        <div class="sales-hero-content">
+          <svg class="sales-logo" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#1e1b18"/>
+            <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#faf7f2"/>
+            <circle cx="31" cy="9" r="3" fill="#c4a47c"/>
+          </svg>
+          <p class="hero-eyebrow">NovaSphere Commerce · Sistema de ventas</p>
+          <h1 class="hero-title">Cada consulta puede avanzar.<br /><span class="gradient-text">Del catálogo a la compra.</span></h1>
+          <p class="hero-subtitle">
+            Una propuesta para atender consultas de productos con información de catálogo,
+            verificar existencias y acompañar al cliente en el proceso de cotización y compra.
+          </p>
+          <div class="sales-actions">
+            <a href="#funciones" class="btn-primary">Conocer las funciones →</a>
+            <a href="demo-sistema-ventas.html" class="btn-secondary">Probar demostración interactiva</a>
+          </div>
         </div>
       </div>
     </section>
@@ -290,7 +307,7 @@
       </div>
     </section>
 
-    <section class="section" id="funciones" aria-labelledby="sales-features-title">
+    <section class="section" id="funciones" style="background: rgba(255,252,247,0.52);" aria-labelledby="sales-features-title">
       <div class="container">
         <div class="sales-section-heading">
           <span class="section-tag">Funciones del prototipo</span>
@@ -298,36 +315,12 @@
           <p>La demostración permite recorrer las funciones con productos y datos de ejemplo.</p>
         </div>
         <div class="sales-feature-grid">
-          <article class="sales-feature-card">
-            <div class="sales-feature-icon" aria-hidden="true">📋</div>
-            <h3>Catálogo de productos</h3>
-            <p>Consulta códigos, nombres, marcas, modelos, años, precios y niveles de stock desde una tabla central.</p>
-          </article>
-          <article class="sales-feature-card">
-            <div class="sales-feature-icon" aria-hidden="true">📥</div>
-            <h3>Importación y exportación CSV</h3>
-            <p>Carga un archivo CSV con productos o descarga el catálogo de muestra para trabajarlo en una hoja de cálculo.</p>
-          </article>
-          <article class="sales-feature-card">
-            <div class="sales-feature-icon" aria-hidden="true">💬</div>
-            <h3>Consultas conversacionales</h3>
-            <p>Prueba consultas de texto y ejemplos de notas de voz sobre piezas, herramientas y otros artículos.</p>
-          </article>
-          <article class="sales-feature-card">
-            <div class="sales-feature-icon" aria-hidden="true">🔎</div>
-            <h3>Búsqueda y compatibilidad</h3>
-            <p>El prototipo compara términos de la consulta con el código, producto, marca, modelo y rango de años del catálogo.</p>
-          </article>
-          <article class="sales-feature-card">
-            <div class="sales-feature-icon" aria-hidden="true">📦</div>
-            <h3>Disponibilidad y derivación</h3>
-            <p>Muestra las existencias registradas y contempla pasar la consulta a una persona cuando no encuentra el artículo o aparece agotado.</p>
-          </article>
-          <article class="sales-feature-card">
-            <div class="sales-feature-icon" aria-hidden="true">🧾</div>
-            <h3>Resumen de compra</h3>
-            <p>En el recorrido de ejemplo calcula ITBMS al 7%, muestra una confirmación, descuenta una unidad y presenta una factura de muestra.</p>
-          </article>
+          <article class="sales-feature-card"><div class="sales-feature-icon" aria-hidden="true">📋</div><h3>Catálogo de productos</h3><p>Consulta códigos, nombres, marcas, modelos, años, precios y niveles de stock desde una tabla central.</p></article>
+          <article class="sales-feature-card"><div class="sales-feature-icon" aria-hidden="true">📥</div><h3>Importación y exportación CSV</h3><p>Carga un archivo CSV con productos o descarga el catálogo de muestra para trabajarlo en una hoja de cálculo.</p></article>
+          <article class="sales-feature-card"><div class="sales-feature-icon" aria-hidden="true">💬</div><h3>Consultas conversacionales</h3><p>Prueba consultas de texto y ejemplos de notas de voz sobre piezas, herramientas y otros artículos.</p></article>
+          <article class="sales-feature-card"><div class="sales-feature-icon" aria-hidden="true">🔎</div><h3>Búsqueda y compatibilidad</h3><p>El prototipo compara términos de la consulta con el código, producto, marca, modelo y rango de años del catálogo.</p></article>
+          <article class="sales-feature-card"><div class="sales-feature-icon" aria-hidden="true">📦</div><h3>Disponibilidad y derivación</h3><p>Muestra las existencias registradas y contempla pasar la consulta a una persona cuando no encuentra el artículo o aparece agotado.</p></article>
+          <article class="sales-feature-card"><div class="sales-feature-icon" aria-hidden="true">🧾</div><h3>Resumen de compra</h3><p>En el recorrido de ejemplo calcula ITBMS al 7%, muestra una confirmación, descuenta una unidad y presenta una factura de muestra.</p></article>
         </div>
       </div>
     </section>
@@ -340,36 +333,16 @@
           <p>Un ejemplo desde la pregunta del cliente hasta la respuesta o el apoyo de un vendedor.</p>
         </div>
         <div class="sales-steps">
-          <article class="sales-step">
-            <div class="sales-step-number">1</div>
-            <h3>El cliente consulta</h3>
-            <p>Pregunta por nombre, marca, modelo, año o código de un producto.</p>
-          </article>
-          <article class="sales-step">
-            <div class="sales-step-number">2</div>
-            <h3>Se revisa el catálogo</h3>
-            <p>La demo busca coincidencias en su catálogo local de ejemplo.</p>
-          </article>
-          <article class="sales-step">
-            <div class="sales-step-number">3</div>
-            <h3>Se responde con datos</h3>
-            <p>Presenta precio y stock; puede mostrar un artículo complementario configurado.</p>
-          </article>
-          <article class="sales-step">
-            <div class="sales-step-number">4</div>
-            <h3>Se muestra el cierre</h3>
-            <p>El recorrido simula el resumen, el impuesto y la confirmación del pedido.</p>
-          </article>
-          <article class="sales-step">
-            <div class="sales-step-number">5</div>
-            <h3>Se atienden excepciones</h3>
-            <p>Si no hay coincidencia o el producto está agotado, indica apoyo de un asesor.</p>
-          </article>
+          <article class="sales-step"><div class="sales-step-number">1</div><h3>El cliente consulta</h3><p>Pregunta por nombre, marca, modelo, año o código de un producto.</p></article>
+          <article class="sales-step"><div class="sales-step-number">2</div><h3>Se revisa el catálogo</h3><p>La demo busca coincidencias en su catálogo local de ejemplo.</p></article>
+          <article class="sales-step"><div class="sales-step-number">3</div><h3>Se responde con datos</h3><p>Presenta precio y stock; puede mostrar un artículo complementario configurado.</p></article>
+          <article class="sales-step"><div class="sales-step-number">4</div><h3>Se muestra el cierre</h3><p>El recorrido simula el resumen, el impuesto y la confirmación del pedido.</p></article>
+          <article class="sales-step"><div class="sales-step-number">5</div><h3>Se atienden excepciones</h3><p>Si no hay coincidencia o el producto está agotado, indica apoyo de un asesor.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section sales-video-section" id="demostracion" aria-labelledby="sales-video-title">
+    <section class="section" id="demostracion" style="background: rgba(255,252,247,0.52);" aria-labelledby="sales-video-title">
       <div class="container">
         <div class="sales-section-heading">
           <span class="section-tag">NovaSphere Commerce en acción</span>
@@ -395,33 +368,15 @@
             <p>La versión final se define contigo: catálogo, reglas de atención, usuarios y conexiones necesarias.</p>
           </div>
           <div class="sales-benefits">
-            <article class="sales-benefit">
-              <h3>Respuestas consistentes</h3>
-              <p>Consulta los mismos datos de producto y disponibilidad al atender las preguntas frecuentes.</p>
-            </article>
-            <article class="sales-benefit">
-              <h3>Menos búsqueda manual</h3>
-              <p>Encuentra referencias de catálogo usando códigos, nombres, marcas y modelos.</p>
-            </article>
-            <article class="sales-benefit">
-              <h3>Atención con respaldo humano</h3>
-              <p>Deja previsto el apoyo de un vendedor para casos sin coincidencia o con existencias agotadas.</p>
-            </article>
+            <article class="sales-benefit"><h3>Respuestas consistentes</h3><p>Consulta los mismos datos de producto y disponibilidad al atender las preguntas frecuentes.</p></article>
+            <article class="sales-benefit"><h3>Menos búsqueda manual</h3><p>Encuentra referencias de catálogo usando códigos, nombres, marcas y modelos.</p></article>
+            <article class="sales-benefit"><h3>Atención con respaldo humano</h3><p>Deja previsto el apoyo de un vendedor para casos sin coincidencia o con existencias agotadas.</p></article>
           </div>
           <h3 class="sales-subheading">Opciones que deben definirse para cada implementación</h3>
           <div class="sales-capabilities">
-            <article class="sales-capability">
-              <h3>Catálogo e inventario</h3>
-              <p>Formato de datos, fuente del inventario y frecuencia de actualización.</p>
-            </article>
-            <article class="sales-capability">
-              <h3>Canales y pagos</h3>
-              <p>Canal de mensajería, pasarela de pago y permisos o cuentas requeridas.</p>
-            </article>
-            <article class="sales-capability">
-              <h3>Facturación y soporte</h3>
-              <p>Requisitos fiscales, reglas de escalamiento y acceso de los asesores.</p>
-            </article>
+            <article class="sales-capability"><h3>Catálogo e inventario</h3><p>Formato de datos, fuente del inventario y frecuencia de actualización.</p></article>
+            <article class="sales-capability"><h3>Canales y pagos</h3><p>Canal de mensajería, pasarela de pago y permisos o cuentas requeridas.</p></article>
+            <article class="sales-capability"><h3>Facturación y soporte</h3><p>Requisitos fiscales, reglas de escalamiento y acceso de los asesores.</p></article>
           </div>
           <aside class="sales-investment">
             <h3>Implementación y costos</h3>
@@ -440,25 +395,28 @@
           <a class="sales-demo-link" href="demo-sistema-ventas.html">Abrir demostración interactiva →</a>
         </aside>
 
-        <aside class="system-contact sales-contact" aria-labelledby="sales-contact-title">
+        <aside class="sales-contact" aria-labelledby="sales-contact-title">
           <div>
             <h2 id="sales-contact-title">¿Quieres explorar esta solución para tu negocio?</h2>
             <p>Conversemos sobre tu catálogo, cómo atiendes a tus clientes y qué integraciones necesitas.</p>
             <p class="contact-note">Contacto: Alex · <a href="mailto:alexandrescruz7@gmail.com">alexandrescruz7@gmail.com</a></p>
           </div>
-          <a class="btn-contact" href="mailto:alexandrescruz7@gmail.com?subject=Consulta%20sobre%20NovaSphere%20Commerce">Solicitar información</a>
+          <a class="btn-contact" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Consulta%20sobre%20NovaSphere%20Commerce" target="_blank" rel="noopener noreferrer">Solicitar información →</a>
         </aside>
       </div>
     </section>
   </main>
 
-  <footer class="sales-footer">
-    <p>© 2026 NovaSphere · <a href="index.html">Desarrollo de sistemas</a> · <a href="sistema-entrega.html">Sistema de entrega</a></p>
+  <footer class="developer-contact">
+    <p><a href="index.html">Inicio</a> · <a href="sistema-entrega.html">Sistema de entrega</a> · <a href="nuestra-forma-de-trabajar.html">Nuestra forma de trabajar</a></p>
+    <p>© 2026 NovaSphere · Desarrollo de sistemas</p>
   </footer>
 
   <script>
     const menuButton = document.getElementById('hamburger');
     const menu = document.getElementById('main-nav');
+    const systemsDropdown = document.getElementById('systemsDropdown');
+
     menuButton.addEventListener('click', () => {
       const expanded = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!expanded));
@@ -468,7 +426,13 @@
       link.addEventListener('click', () => {
         menu.classList.remove('open');
         menuButton.setAttribute('aria-expanded', 'false');
+        if (systemsDropdown) systemsDropdown.removeAttribute('open');
       });
+    });
+    document.addEventListener('click', (event) => {
+      if (systemsDropdown && !systemsDropdown.contains(event.target)) {
+        systemsDropdown.removeAttribute('open');
+      }
     });
   </script>
 </body>
