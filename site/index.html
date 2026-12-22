@@ -16,11 +16,12 @@
     .editorial-hero-wrap {
       padding: 20px 24px 56px;
     }
+
     .editorial-stage {
       position: relative;
       max-width: 1260px;
       margin: 0 auto;
-      min-height: 670px;
+      min-height: 700px;
       padding: 36px 36px 32px 108px;
       border-radius: 34px;
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -29,38 +30,58 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 38px;
-      background:
-        radial-gradient(ellipse 68% 72% at 80% 42%, rgba(217, 170, 108, 0.36), rgba(190, 152, 106, 0.14) 48%, transparent 74%),
-        radial-gradient(ellipse 55% 60% at 15% 20%, rgba(255, 255, 255, 0.92), transparent 65%),
-        linear-gradient(125deg, #f7f3ec 0%, #ede6da 52%, #dfd5c5 100%);
+      background: #ece4d8;
       box-shadow:
         0 30px 75px rgba(38, 29, 20, 0.12),
         inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
 
-    /* Escena arquitectónica-tech cálida en el fondo derecho */
+    /* Foto del escritorio integrada al fondo */
     .stage-visual-backdrop {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
+      background: #ece4d8;
     }
-    .stage-arch-pavilion {
+
+    .stage-hero-photo {
       position: absolute;
-      right: -2%;
-      top: 6%;
-      width: min(62%, 720px);
-      height: 82%;
-      opacity: 0.95;
+      top: 0;
+      right: 0;
+      width: 82%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 42%;
+      filter: contrast(1.02) saturate(0.98);
     }
+
+    /* Velo de legibilidad: deja la pared izquierda limpia para el título
+       y la laptop + lámpara completamente nítidas a la derecha */
     .stage-legibility-veil {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(246, 242, 235, 0.95) 0%, rgba(246, 242, 235, 0.82) 38%, rgba(246, 242, 235, 0.18) 68%, transparent 100%);
+      background:
+        linear-gradient(
+          90deg,
+          #f2ece3 0%,
+          #f2ece3 18%,
+          rgba(242, 236, 227, 0.94) 30%,
+          rgba(242, 236, 227, 0.52) 45%,
+          rgba(242, 236, 227, 0.06) 65%,
+          transparent 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(242, 236, 227, 0.2) 0%,
+          transparent 28%,
+          transparent 70%,
+          rgba(28, 25, 23, 0.16) 100%
+        );
     }
 
-    /* Dock vertical izquierdo */
+    /* Dock vertical flotante izquierdo */
     .hero-side-dock {
       position: absolute;
       left: 24px;
@@ -79,6 +100,7 @@
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
     }
+
     .dock-item {
       display: grid;
       width: 40px;
@@ -88,22 +110,26 @@
       color: var(--text-secondary);
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
+
     .dock-item:hover {
       background: rgba(30, 27, 24, 0.08);
       color: var(--espresso);
       transform: scale(1.06);
     }
+
     .dock-item.is-active {
       background: var(--espresso);
       color: #faf7f2;
       box-shadow: 0 8px 18px rgba(30, 27, 24, 0.22);
     }
+
     .dock-divider {
       width: 22px;
       height: 1px;
       background: rgba(30, 27, 24, 0.1);
       margin: 2px 0;
     }
+
     .dock-avatar {
       width: 38px;
       height: 38px;
@@ -117,6 +143,7 @@
       border: 2px solid #fff;
       box-shadow: 0 6px 14px rgba(30, 27, 24, 0.14);
     }
+
     .dock-demo-link {
       display: flex;
       flex-direction: column;
@@ -129,6 +156,7 @@
       line-height: 1.15;
       text-align: center;
     }
+
     .dock-play-badge {
       display: grid;
       width: 32px;
@@ -142,7 +170,7 @@
       box-shadow: 0 4px 10px rgba(30, 27, 24, 0.08);
     }
 
-    /* Bloque principal del Hero */
+    /* Bloque principal superior del Hero */
     .stage-top-row {
       position: relative;
       z-index: 3;
@@ -152,9 +180,11 @@
       gap: 24px;
       padding-top: 14px;
     }
+
     .stage-copy {
-      max-width: 540px;
+      max-width: 420px;
     }
+
     .stage-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -166,6 +196,7 @@
       text-transform: uppercase;
       margin-bottom: 18px;
     }
+
     .stage-title {
       font-family: var(--font-display);
       font-size: clamp(46px, 6.2vw, 82px);
@@ -175,23 +206,27 @@
       color: var(--espresso);
       margin-bottom: 20px;
     }
+
     .stage-title span {
       color: var(--bronze);
       font-weight: 600;
     }
+
     .stage-subtitle {
-      max-width: 440px;
+      max-width: 400px;
       color: var(--text-secondary);
       font-size: 15.5px;
       line-height: 1.65;
       margin-bottom: 28px;
     }
+
     .stage-cta-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
+
     .stage-play-cta {
       display: inline-flex;
       align-items: center;
@@ -201,11 +236,16 @@
       font-weight: 600;
       padding: 6px 14px 6px 6px;
       border-radius: 999px;
-      background: rgba(255, 252, 247, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 252, 247, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       transition: transform 0.2s ease, background 0.2s ease;
     }
-    .stage-play-cta:hover { background: #fff; transform: translateY(-2px); }
+
+    .stage-play-cta:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
     .stage-play-icon {
       display: grid;
       width: 34px;
@@ -227,12 +267,13 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(30, 27, 24, 0.72);
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255, 252, 247, 0.45);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      color: rgba(30, 27, 24, 0.78);
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 252, 247, 0.52);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
 
     /* Bento inferior de 3 tarjetas */
@@ -254,10 +295,11 @@
       border-radius: 26px;
       background: rgba(252, 249, 244, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 20px 44px rgba(38, 29, 20, 0.11);
+      box-shadow: 0 20px 44px rgba(38, 29, 20, 0.12);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
     }
+
     .bento-thumb {
       position: relative;
       border-radius: 18px;
@@ -268,15 +310,16 @@
       color: #fff;
       overflow: hidden;
       background:
-        radial-gradient(circle at 80% 20%, rgba(217, 170, 108, 0.45), transparent 55%),
-        linear-gradient(145deg, #2b2621, #191613);
+        linear-gradient(180deg, rgba(28, 25, 23, 0.35), rgba(28, 25, 23, 0.58)),
+        url("assets/hero-workspace.jpg") 36% 52% / cover no-repeat;
     }
+
     .bento-thumb-badge {
       align-self: flex-start;
       padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -284,33 +327,41 @@
       -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
     }
+
     .bento-thumb-graphic {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 8px;
     }
+
     .bento-mini-dots {
       display: flex;
       align-items: center;
     }
+
     .bento-mini-dots span {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       background: #8c6b43;
       display: grid;
       place-items: center;
       font-size: 10px;
       margin-left: -6px;
     }
-    .bento-mini-dots span:first-child { margin-left: 0; background: #3f3831; }
+
+    .bento-mini-dots span:first-child {
+      margin-left: 0;
+      background: #2d2823;
+    }
+
     .bento-thumb-chip {
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--espresso);
       display: grid;
       place-items: center;
@@ -324,12 +375,14 @@
       justify-content: space-between;
       padding: 4px 4px 4px 0;
     }
+
     .bento-featured-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
     }
+
     .bento-featured-body h2 {
       font-family: var(--font-display);
       font-size: 24px;
@@ -337,6 +390,7 @@
       line-height: 1.1;
       color: var(--espresso);
     }
+
     .bento-counter {
       font-size: 11px;
       font-weight: 600;
@@ -344,12 +398,14 @@
       letter-spacing: 0.08em;
       white-space: nowrap;
     }
+
     .bento-featured-body p {
       font-size: 12.5px;
       color: var(--text-secondary);
       line-height: 1.5;
       margin: 8px 0 10px;
     }
+
     .bento-featured-link {
       font-size: 12px;
       font-weight: 700;
@@ -358,18 +414,24 @@
       align-items: center;
       gap: 5px;
     }
-    .bento-featured-link:hover { color: var(--bronze); }
+
+    .bento-featured-link:hover {
+      color: var(--bronze);
+    }
+
     .bento-featured-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-top: 10px;
     }
+
     .bento-indicators {
       display: flex;
       align-items: center;
       gap: 6px;
     }
+
     .bento-indicators span {
       width: 10px;
       height: 3px;
@@ -377,14 +439,17 @@
       background: rgba(30, 27, 24, 0.2);
       transition: width 0.25s ease, background 0.25s ease;
     }
+
     .bento-indicators span.active {
       width: 22px;
       background: var(--espresso);
     }
+
     .bento-arrows {
       display: flex;
       gap: 6px;
     }
+
     .bento-arrow-btn {
       display: grid;
       width: 32px;
@@ -397,14 +462,18 @@
       font-size: 13px;
       transition: transform 0.2s ease, background 0.2s ease;
     }
+
     .bento-arrow-btn.primary {
       background: var(--espresso);
       color: #faf7f2;
       border-color: var(--espresso);
     }
-    .bento-arrow-btn:hover { transform: scale(1.06); }
 
-    /* 2) Tarjeta Central Glass de Capacidades */
+    .bento-arrow-btn:hover {
+      transform: scale(1.06);
+    }
+
+    /* 2) Tarjeta Central Cristal */
     .bento-metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -412,31 +481,35 @@
       gap: 12px;
       padding: 20px 22px;
       border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      background: rgba(247, 243, 236, 0.62);
-      box-shadow: 0 18px 40px rgba(38, 29, 20, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(247, 243, 236, 0.74);
+      box-shadow: 0 18px 40px rgba(38, 29, 20, 0.09);
       -webkit-backdrop-filter: blur(20px);
       backdrop-filter: blur(20px);
     }
+
     .bento-metric-item {
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
+
     .bento-metric-icon {
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
       color: var(--espresso);
-      opacity: 0.8;
+      opacity: 0.82;
       margin-bottom: 4px;
     }
+
     .bento-metric-item strong {
       font-family: var(--font-display);
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 600;
       line-height: 1.05;
       color: var(--espresso);
     }
+
     .bento-metric-item span {
       font-size: 11.5px;
       color: var(--text-secondary);
@@ -455,22 +528,28 @@
       background:
         radial-gradient(circle at 80% 0%, rgba(196, 164, 124, 0.25), transparent 55%),
         linear-gradient(155deg, #27221d, #161412);
-      box-shadow: 0 22px 46px rgba(22, 20, 18, 0.25);
+      box-shadow: 0 22px 46px rgba(22, 20, 18, 0.28);
       transition: transform 0.25s ease;
     }
-    .bento-vision:hover { transform: translateY(-4px); }
+
+    .bento-vision:hover {
+      transform: translateY(-4px);
+    }
+
     .bento-vision-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
+
     .bento-vision-orb {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #e7d3b7, #7c5f3d);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: url("assets/hero-workspace.jpg") 68% 42% / cover no-repeat;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
     }
+
     .bento-vision-arrow {
       display: grid;
       width: 34px;
@@ -482,6 +561,7 @@
       font-size: 15px;
       font-weight: 700;
     }
+
     .bento-vision h3 {
       font-family: var(--font-display);
       font-size: 22px;
@@ -489,17 +569,33 @@
       line-height: 1.12;
       margin: 16px 0 6px;
     }
+
     .bento-vision p {
       font-size: 12px;
-      color: rgba(250, 247, 242, 0.72);
+      color: rgba(250, 247, 242, 0.75);
       line-height: 1.45;
     }
 
-    /* ===== SECCIONES INFERIORES CON EL MISMO LENGUAJE VISUAL ===== */
-    .home-details { padding: 84px 24px; }
-    .home-details:nth-of-type(even) { background: rgba(255, 252, 247, 0.52); }
-    .home-container { width: min(100%, 1140px); margin: 0 auto; }
-    .home-section-heading { max-width: 720px; margin: 0 auto 44px; text-align: center; }
+    /* ===== SECCIONES INFERIORES ===== */
+    .home-details {
+      padding: 84px 24px;
+    }
+
+    .home-details:nth-of-type(even) {
+      background: rgba(255, 252, 247, 0.52);
+    }
+
+    .home-container {
+      width: min(100%, 1140px);
+      margin: 0 auto;
+    }
+
+    .home-section-heading {
+      max-width: 720px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
     .home-section-heading h2 {
       margin-bottom: 14px;
       font-family: var(--font-display);
@@ -508,7 +604,11 @@
       line-height: 1.08;
       letter-spacing: -0.02em;
     }
-    .home-section-heading p { color: var(--text-secondary); font-size: 16.5px; }
+
+    .home-section-heading p {
+      color: var(--text-secondary);
+      font-size: 16.5px;
+    }
 
     .about-panel {
       display: grid;
@@ -523,6 +623,7 @@
       -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
     }
+
     .about-panel h3 {
       margin-bottom: 14px;
       font-family: var(--font-display);
@@ -530,8 +631,15 @@
       font-weight: 600;
       line-height: 1.15;
     }
-    .about-panel p { color: var(--text-secondary); }
-    .about-panel p + p { margin-top: 12px; }
+
+    .about-panel p {
+      color: var(--text-secondary);
+    }
+
+    .about-panel p + p {
+      margin-top: 12px;
+    }
+
     .about-highlight {
       padding: 28px;
       border-radius: 22px;
@@ -539,6 +647,7 @@
       background: linear-gradient(145deg, #2b2520, #191613);
       box-shadow: 0 20px 44px rgba(30, 27, 24, 0.18);
     }
+
     .about-highlight strong {
       display: block;
       margin-bottom: 10px;
@@ -547,7 +656,11 @@
       font-weight: 600;
       color: #e7d3b7;
     }
-    .about-highlight p { color: rgba(250, 247, 242, 0.82); font-size: 14px; }
+
+    .about-highlight p {
+      color: rgba(250, 247, 242, 0.82);
+      font-size: 14px;
+    }
 
     .services-grid,
     .outcomes-grid,
@@ -558,6 +671,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
+
     .delivery-flow-grid,
     .work-process-grid {
       display: grid;
@@ -565,6 +679,7 @@
       gap: 16px;
       margin-top: 28px;
     }
+
     .service-card,
     .outcome-card,
     .delivery-info-card,
@@ -582,6 +697,7 @@
       backdrop-filter: blur(14px);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
     .service-card:hover,
     .outcome-card:hover,
     .delivery-info-card:hover,
@@ -591,6 +707,7 @@
       transform: translateY(-4px);
       box-shadow: 0 20px 42px rgba(38, 29, 20, 0.11);
     }
+
     .service-icon,
     .delivery-info-icon {
       display: grid;
@@ -603,6 +720,7 @@
       background: rgba(140, 107, 67, 0.14);
       font-size: 18px;
     }
+
     .delivery-flow-card > span,
     .work-process-card > span {
       display: inline-block;
@@ -612,6 +730,7 @@
       font-weight: 700;
       letter-spacing: 0.16em;
     }
+
     .service-card h3,
     .outcome-card h3,
     .delivery-info-card h3,
@@ -625,6 +744,7 @@
       font-weight: 600;
       line-height: 1.15;
     }
+
     .service-card p,
     .outcome-card p,
     .delivery-info-card p,
@@ -635,9 +755,18 @@
       color: var(--text-secondary);
       font-size: 14px;
     }
-    .outcome-card { border-top: 3px solid var(--bronze); }
-    .outcome-card:nth-child(2) { border-top-color: var(--espresso); }
-    .outcome-card:nth-child(3) { border-top-color: var(--bronze-light); }
+
+    .outcome-card {
+      border-top: 3px solid var(--bronze);
+    }
+
+    .outcome-card:nth-child(2) {
+      border-top-color: var(--espresso);
+    }
+
+    .outcome-card:nth-child(3) {
+      border-top-color: var(--bronze-light);
+    }
 
     .home-product-cta {
       display: flex;
@@ -651,7 +780,10 @@
       background: rgba(255, 252, 247, 0.72);
       box-shadow: var(--shadow-card);
     }
-    .home-product-cta p { color: var(--text-secondary); }
+
+    .home-product-cta p {
+      color: var(--text-secondary);
+    }
 
     .visual-style-card {
       overflow: hidden;
@@ -661,6 +793,7 @@
       box-shadow: var(--shadow-card);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
     .style-preview {
       min-height: 152px;
       padding: 18px;
@@ -668,12 +801,42 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .style-preview.light { color: #1c1917; background: linear-gradient(135deg, #f6f2eb, #e8dfd1); }
-    .style-preview.vibrant { color: #fff; background: linear-gradient(135deg, #2d2620, #8c6b43); }
-    .style-preview.natural { color: #182c25; background: linear-gradient(135deg, #dce6dc, #f4eee1); }
-    .preview-browser { display: flex; gap: 5px; }
-    .preview-browser span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.45; }
-    .preview-heading { font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.05; }
+
+    .style-preview.light {
+      color: #1c1917;
+      background: linear-gradient(135deg, #f6f2eb, #e8dfd1);
+    }
+
+    .style-preview.vibrant {
+      color: #fff;
+      background: linear-gradient(135deg, #2d2620, #8c6b43);
+    }
+
+    .style-preview.natural {
+      color: #182c25;
+      background: linear-gradient(135deg, #dce6dc, #f4eee1);
+    }
+
+    .preview-browser {
+      display: flex;
+      gap: 5px;
+    }
+
+    .preview-browser span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    .preview-heading {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
     .preview-button {
       align-self: flex-start;
       padding: 6px 12px;
@@ -683,14 +846,53 @@
       font-size: 11px;
       font-weight: 600;
     }
-    .vibrant .preview-button { color: var(--espresso); background: #faf7f2; }
-    .natural .preview-button { color: #faf7f2; background: #2d4739; }
-    .style-card-copy { padding: 20px; }
-    .style-card-copy h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 6px; }
-    .style-card-copy p { color: var(--text-secondary); font-size: 14px; }
-    .palette-swatches { display: flex; gap: 7px; margin-top: 14px; }
-    .palette-swatches span { width: 22px; height: 22px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(30, 27, 24, 0.14); }
-    .design-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+
+    .vibrant .preview-button {
+      color: var(--espresso);
+      background: #faf7f2;
+    }
+
+    .natural .preview-button {
+      color: #faf7f2;
+      background: #2d4739;
+    }
+
+    .style-card-copy {
+      padding: 20px;
+    }
+
+    .style-card-copy h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .style-card-copy p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .palette-swatches {
+      display: flex;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .palette-swatches span {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(30, 27, 24, 0.14);
+    }
+
+    .design-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
 
     .pricing-panel {
       display: grid;
@@ -705,7 +907,13 @@
         linear-gradient(125deg, #1e1b18, #2f2923);
       box-shadow: 0 26px 56px rgba(28, 25, 23, 0.2);
     }
-    .pricing-panel .section-tag { color: #e7d3b7; border-color: rgba(231, 211, 183, 0.35); background: rgba(255, 255, 255, 0.08); }
+
+    .pricing-panel .section-tag {
+      color: #e7d3b7;
+      border-color: rgba(231, 211, 183, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
     .pricing-panel h2 {
       margin-bottom: 12px;
       font-family: var(--font-display);
@@ -713,8 +921,19 @@
       font-weight: 500;
       line-height: 1.08;
     }
-    .pricing-panel p { max-width: 660px; color: rgba(250, 247, 242, 0.8); }
-    .pricing-factors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+    .pricing-panel p {
+      max-width: 660px;
+      color: rgba(250, 247, 242, 0.8);
+    }
+
+    .pricing-factors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
     .pricing-factors span {
       padding: 7px 12px;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -723,24 +942,87 @@
       background: rgba(255, 255, 255, 0.07);
       font-size: 12px;
     }
-    .pricing-panel .btn-primary { background: #faf7f2; color: var(--espresso); border-color: #faf7f2; }
-    .pricing-panel .btn-primary:hover { background: #e7dfd3; }
 
-    /* RESPONSIVE HERO BENTO */
-    @media (max-width: 1080px) {
-      .editorial-stage { padding: 28px 24px 24px 24px; }
-      .hero-side-dock { display: none; }
-      .stage-bento-grid { grid-template-columns: 1fr; }
-      .bento-featured { grid-template-columns: 150px minmax(0, 1fr); }
+    .pricing-panel .btn-primary {
+      background: #faf7f2;
+      color: var(--espresso);
+      border-color: #faf7f2;
     }
+
+    .pricing-panel .btn-primary:hover {
+      background: #e7dfd3;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1080px) {
+      .editorial-stage {
+        padding: 28px 24px 24px;
+        min-height: 620px;
+      }
+      .hero-side-dock {
+        display: none;
+      }
+      .stage-hero-photo {
+        width: 100%;
+        object-position: 62% 45%;
+      }
+      .stage-legibility-veil {
+        background: linear-gradient(
+          90deg,
+          rgba(242, 236, 227, 0.94) 0%,
+          rgba(242, 236, 227, 0.8) 45%,
+          rgba(242, 236, 227, 0.28) 100%
+        );
+      }
+      .stage-bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-featured {
+        grid-template-columns: 150px minmax(0, 1fr);
+      }
+    }
+
     @media (max-width: 780px) {
-      .editorial-hero-wrap { padding: 12px 14px 40px; }
-      .editorial-stage { padding: 24px 18px; border-radius: 24px; gap: 26px; }
-      .stage-top-row { flex-direction: column; }
-      .stage-right-tags { text-align: left; flex-direction: row; flex-wrap: wrap; gap: 10px; }
-      .bento-featured { grid-template-columns: 1fr; }
-      .bento-thumb { min-height: 120px; }
-      .bento-metrics { grid-template-columns: 1fr; gap: 16px; }
+      .editorial-hero-wrap {
+        padding: 12px 14px 40px;
+      }
+      .editorial-stage {
+        min-height: auto;
+        padding: 24px 18px;
+        border-radius: 24px;
+        gap: 26px;
+      }
+      .stage-hero-photo {
+        opacity: 0.45;
+        object-position: 50% 45%;
+      }
+      .stage-legibility-veil {
+        background: linear-gradient(
+          180deg,
+          rgba(242, 236, 227, 0.9) 0%,
+          rgba(242, 236, 227, 0.72) 55%,
+          rgba(242, 236, 227, 0.88) 100%
+        );
+      }
+      .stage-top-row {
+        flex-direction: column;
+      }
+      .stage-right-tags {
+        text-align: left;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .bento-featured {
+        grid-template-columns: 1fr;
+      }
+      .bento-thumb {
+        min-height: 120px;
+      }
+      .bento-metrics {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
       .about-panel,
       .pricing-panel,
       .services-grid,
@@ -750,8 +1032,13 @@
       .work-process-grid,
       .work-principles-grid,
       .visual-style-grid,
-      .design-options { grid-template-columns: 1fr; }
-      .home-product-cta { flex-direction: column; align-items: flex-start; }
+      .design-options {
+        grid-template-columns: 1fr;
+      }
+      .home-product-cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -777,10 +1064,10 @@
         <a href="#inicio" aria-current="location">Inicio</a>
         <a href="#nosotros">Enfoque</a>
         <a href="#servicios">Soluciones</a>
-        <details class="nav-dropdown">
+        <details class="nav-dropdown" id="systemsDropdown">
           <summary aria-haspopup="true">Sistemas</summary>
           <div class="nav-dropdown-menu">
-            <a href="#sistema-entrega">Sistema de entrega</a>
+            <a href="sistema-entrega.html">Sistema de entrega</a>
             <a href="sistema-ventas.html">Sistema de ventas</a>
           </div>
         </details>
@@ -800,46 +1087,12 @@
   </header>
 
   <main>
-    <!-- HERO EDITORIAL TIPO BENTO (REFERENCIA VISUAL) -->
+    <!-- HERO EDITORIAL TIPO BENTO -->
     <section class="editorial-hero-wrap" id="inicio">
       <div class="editorial-stage">
-        <!-- Fondo arquitectónico-tech cálido SVG -->
+        <!-- Foto de espacio de trabajo minimalista cálido -->
         <div class="stage-visual-backdrop" aria-hidden="true">
-          <svg class="stage-arch-pavilion" viewBox="0 0 760 560" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="sunGlow" cx="55%" cy="45%" r="55%">
-                <stop offset="0%" stop-color="#f5d093" stop-opacity="0.72"/>
-                <stop offset="55%" stop-color="#c4955a" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#ede6da" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="glassCurve" x1="160" y1="80" x2="680" y2="420" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-                <stop offset="50%" stop-color="#ede3d4" stop-opacity="0.58"/>
-                <stop offset="100%" stop-color="#8c6b43" stop-opacity="0.32"/>
-              </linearGradient>
-              <linearGradient id="darkInterior" x1="280" y1="160" x2="680" y2="410" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#3c2f21" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#1c1917" stop-opacity="0.92"/>
-              </linearGradient>
-            </defs>
-            <circle cx="460" cy="250" r="260" fill="url(#sunGlow)"/>
-            <!-- Silueta de arquitectura curva minimalista + interfaz flotante -->
-            <ellipse cx="485" cy="175" rx="255" ry="74" fill="url(#glassCurve)" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>
-            <path d="M265 186C265 160 660 155 695 190V370C695 392 265 392 265 370V186Z" fill="url(#darkInterior)"/>
-            <!-- Ventanas luminosas interiores -->
-            <rect x="305" y="205" width="110" height="145" rx="8" fill="rgba(255,220,168,0.22)" stroke="rgba(255,255,255,0.25)"/>
-            <rect x="432" y="205" width="128" height="145" rx="8" fill="rgba(255,214,150,0.34)" stroke="rgba(255,255,255,0.3)"/>
-            <rect x="576" y="205" width="95" height="145" rx="8" fill="rgba(255,205,135,0.2)" stroke="rgba(255,255,255,0.22)"/>
-            <!-- Segundo nivel curvo -->
-            <ellipse cx="500" cy="272" rx="235" ry="30" fill="rgba(247,243,236,0.85)" stroke="rgba(255,255,255,0.9)"/>
-            <!-- Reflejo de agua/superficie -->
-            <path d="M180 392H735V435C620 450 320 450 180 422V392Z" fill="rgba(140,107,67,0.16)"/>
-            <!-- Nodos conectados sutiles -->
-            <circle cx="360" cy="255" r="4" fill="#faf7f2"/>
-            <circle cx="496" cy="240" r="5" fill="#f5d093"/>
-            <circle cx="622" cy="268" r="4" fill="#faf7f2"/>
-            <path d="M360 255L496 240L622 268" stroke="rgba(250,247,242,0.55)" stroke-width="1.4" stroke-dasharray="4 4"/>
-          </svg>
+          <img src="assets/hero-workspace.jpg" alt="" class="stage-hero-photo" />
           <div class="stage-legibility-veil"></div>
         </div>
 
@@ -895,7 +1148,7 @@
 
         <!-- Bento Inferior de 3 Tarjetas -->
         <div class="stage-bento-grid">
-          <!-- Tarjeta 1: Sistema Destacado (con selector 01 / 02) -->
+          <!-- Tarjeta 1: Sistema Destacado (01 / 02 interactiva) -->
           <article class="bento-featured" aria-live="polite">
             <div class="bento-thumb" id="featuredThumb">
               <span class="bento-thumb-badge">Sistema destacado</span>
@@ -915,7 +1168,7 @@
                   <span class="bento-counter" id="featuredCounter">01 / 02</span>
                 </div>
                 <p id="featuredDesc">Coordina pedidos, rutas y repartidores con seguimiento GPS y prueba de entrega digital.</p>
-                <a class="bento-featured-link" id="featuredLink" href="#sistema-entrega">Ver sistema →</a>
+                <a class="bento-featured-link" id="featuredLink" href="sistema-entrega.html">Ver sistema →</a>
               </div>
 
               <div class="bento-featured-controls">
@@ -965,7 +1218,7 @@
       </div>
     </section>
 
-    <!-- RESTO DE SECCIONES DE NOVASPHERE -->
+    <!-- QUIÉNES SOMOS -->
     <section class="home-details" id="nosotros" aria-labelledby="about-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -987,6 +1240,7 @@
       </div>
     </section>
 
+    <!-- QUÉ PODEMOS HACER -->
     <section class="home-details" id="servicios" aria-labelledby="services-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -1029,6 +1283,7 @@
       </div>
     </section>
 
+    <!-- SISTEMA DE ENTREGA -->
     <section class="home-details" id="sistema-entrega" aria-labelledby="delivery-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -1066,6 +1321,7 @@
       </div>
     </section>
 
+    <!-- CÓMO TRABAJAMOS -->
     <section class="home-details" id="como-trabajamos" aria-labelledby="work-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -1087,6 +1343,7 @@
       </div>
     </section>
 
+    <!-- LO QUE PUEDES LOGRAR -->
     <section class="home-details" id="resultados" aria-labelledby="outcomes-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -1111,6 +1368,7 @@
       </div>
     </section>
 
+    <!-- DISEÑO A TU ESTILO -->
     <section class="home-details" id="diseno" aria-labelledby="design-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -1175,6 +1433,7 @@
       </div>
     </section>
 
+    <!-- COSTOS CLAROS -->
     <section class="home-details" id="costos" aria-labelledby="pricing-title">
       <div class="home-container">
         <div class="pricing-panel">
@@ -1197,7 +1456,7 @@
 
   <footer class="developer-contact">
     <p>Somos NovaSphere, un equipo enfocado en crear soluciones de software útiles y a la medida.</p>
-    <p><a href="sistema-entrega.html">Sistema de entrega</a> · <a href="sistema-ventas.html">Sistema de ventas</a> · <a href="#como-trabajamos">Cómo trabajamos</a></p>
+    <p><a href="sistema-entrega.html">Sistema de entrega</a> · <a href="sistema-ventas.html">Sistema de ventas</a> · <a href="nuestra-forma-de-trabajar.html">Nuestra forma de trabajar</a></p>
     <p><a href="mailto:alexandrescruz7@gmail.com">Contacto: Alex · alexandrescruz7@gmail.com</a></p>
     <p>© 2026 NovaSphere · Desarrollo de sistemas</p>
   </footer>
@@ -1206,19 +1465,29 @@
     // Menú móvil
     const menuButton = document.getElementById('hamburger');
     const menu = document.getElementById('main-nav');
+    const systemsDropdown = document.getElementById('systemsDropdown');
+
     menuButton.addEventListener('click', () => {
       const expanded = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!expanded));
       menu.classList.toggle('open', !expanded);
     });
+
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         menu.classList.remove('open');
         menuButton.setAttribute('aria-expanded', 'false');
+        if (systemsDropdown) systemsDropdown.removeAttribute('open');
       });
     });
 
-    // Tarjeta Bento Destacada (01 / 02 interactiva como en la referencia)
+    document.addEventListener('click', (event) => {
+      if (systemsDropdown && !systemsDropdown.contains(event.target)) {
+        systemsDropdown.removeAttribute('open');
+      }
+    });
+
+    // Tarjeta Bento Destacada (01 / 02 interactiva)
     const featuredSystems = [
       {
         title: 'Sistema de Entrega',
@@ -1233,6 +1502,7 @@
         href: 'sistema-ventas.html'
       }
     ];
+
     let currentFeatured = 0;
     const renderFeatured = () => {
       const item = featuredSystems[currentFeatured];
@@ -1243,10 +1513,12 @@
       document.getElementById('dot0').classList.toggle('active', currentFeatured === 0);
       document.getElementById('dot1').classList.toggle('active', currentFeatured === 1);
     };
+
     document.getElementById('prevFeatured').addEventListener('click', () => {
       currentFeatured = (currentFeatured - 1 + featuredSystems.length) % featuredSystems.length;
       renderFeatured();
     });
+
     document.getElementById('nextFeatured').addEventListener('click', () => {
       currentFeatured = (currentFeatured + 1) % featuredSystems.length;
       renderFeatured();
@@ -1255,12 +1527,14 @@
     // Resaltado activo en navegación
     const sectionLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
     const sections = sectionLinks.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+
     function setActiveSection(id) {
       sectionLinks.forEach((link) => {
         if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
     }
+
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         const visible = entries.find((e) => e.isIntersecting);
