@@ -4,195 +4,413 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Conoce el sistema de entrega NovaSphere: panel administrativo, aplicación móvil, GPS y prueba de entrega digital." />
-  <meta name="theme-color" content="#f8fafc" />
+  <meta name="theme-color" content="#ede7de" />
   <title>Sistema de entrega — NovaSphere</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/novasphere-logo.svg" />
-  <link rel="stylesheet" href="styles.css?v=nav-refresh-20261113" />
-  <link rel="stylesheet" href="promo-motion.css?v=nav-refresh-20261113" />
+  <link rel="stylesheet" href="styles.css?v=editorial-2026" />
   <style>
-    .system-page .section-tag {
-      color: #000;
+    .system-page {
+      overflow-anchor: none;
     }
+
+    /* Hero editorial adaptado para Sistema de Entrega */
+    .system-hero-wrap {
+      padding: 20px 24px 48px;
+    }
+
+    .system-stage {
+      position: relative;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 56px 40px 44px 108px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 75% at 85% 25%, rgba(196, 164, 124, 0.34), rgba(140, 107, 67, 0.1) 50%, transparent 74%),
+        radial-gradient(ellipse 50% 60% at 15% 20%, rgba(255, 255, 255, 0.92), transparent 65%),
+        linear-gradient(130deg, #f7f3ec 0%, #ede6da 55%, #e2d8c9 100%);
+      box-shadow:
+        0 30px 75px rgba(38, 29, 20, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .system-stage-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .system-stage .hero-title {
+      font-size: clamp(42px, 5.4vw, 70px);
+      line-height: 0.98;
+      margin-bottom: 18px;
+    }
+
+    .system-stage .hero-subtitle {
+      margin: 0 0 26px;
+      max-width: 500px;
+      font-size: 16px;
+    }
+
+    .system-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Dock vertical izquierdo (igual que en index.html) */
+    .hero-side-dock {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 252, 247, 0.75);
+      box-shadow: 0 16px 38px rgba(38, 29, 20, 0.08);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .dock-item {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--text-secondary);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dock-item:hover {
+      background: rgba(30, 27, 24, 0.08);
+      color: var(--espresso);
+      transform: scale(1.06);
+    }
+
+    .dock-item.is-active {
+      background: var(--espresso);
+      color: #faf7f2;
+      box-shadow: 0 8px 18px rgba(30, 27, 24, 0.22);
+    }
+
+    .dock-divider {
+      width: 22px;
+      height: 1px;
+      background: rgba(30, 27, 24, 0.1);
+      margin: 2px 0;
+    }
+
+    .dock-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #c4a47c, #5c462e);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 14px rgba(30, 27, 24, 0.14);
+    }
+
+    .dock-demo-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 2px 6px;
+      color: var(--espresso);
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .dock-play-badge {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(30, 27, 24, 0.12);
+      font-size: 10px;
+      padding-left: 2px;
+      box-shadow: 0 4px 10px rgba(30, 27, 24, 0.08);
+    }
+
+    /* Tarjeta Resumen derecha del Hero */
+    .system-overview {
+      display: grid;
+      gap: 20px;
+      padding: clamp(22px, 3vw, 32px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      background: rgba(252, 249, 244, 0.86);
+      box-shadow: 0 20px 44px rgba(38, 29, 20, 0.1);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .system-overview h2 {
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--espresso);
+    }
+
+    .system-overview > div > p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .system-overview-points {
+      display: grid;
+      gap: 10px;
+    }
+
+    .system-overview-point {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(30, 27, 24, 0.09);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .system-overview-point span {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      color: #faf7f2;
+      background: var(--espresso);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .system-overview-point p {
+      color: var(--espresso);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Secciones inferiores */
+    .system-section {
+      padding: 72px 24px;
+    }
+
+    .system-section.alt-bg {
+      background: rgba(255, 252, 247, 0.55);
+    }
+
+    .system-details {
+      padding: clamp(26px, 4vw, 46px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      background: rgba(255, 252, 247, 0.82);
+      box-shadow: var(--shadow-soft);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .system-details-heading {
+      max-width: 740px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .system-details-heading h2 {
+      margin-bottom: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .system-details-heading p {
+      color: var(--text-secondary);
+    }
+
+    .system-benefits,
+    .system-capabilities {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .system-benefit,
+    .system-capability {
+      padding: 24px;
+      border: 1px solid rgba(30, 27, 24, 0.08);
+      border-radius: 20px;
+      background: #faf7f2;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .system-benefit:hover,
+    .system-capability:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .system-benefit h3,
+    .system-capability h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .system-benefit p,
+    .system-capability p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .system-details-subheading {
+      margin: 38px 0 18px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--espresso);
+    }
+
+    .system-investment {
+      margin-top: 28px;
+      padding: 24px;
+      border-left: 4px solid var(--bronze);
+      border-radius: 16px;
+      background: rgba(140, 107, 67, 0.08);
+    }
+
+    .system-investment h3 {
+      margin-bottom: 6px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .system-investment p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
     .system-contact {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 28px;
-      margin-top: 56px;
-      padding: 32px;
-      border-radius: 22px;
-      color: #fff;
-      background: linear-gradient(130deg, #172554, #1d4ed8 62%, #059669);
-      box-shadow: 0 20px 48px rgba(37, 99, 235, .2);
+      margin-top: 44px;
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: 28px;
+      color: #faf7f2;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(196, 164, 124, 0.28), transparent 50%),
+        linear-gradient(130deg, #1e1b18, #2f2923);
+      box-shadow: 0 24px 52px rgba(28, 25, 23, 0.22);
     }
+
     .system-contact h2 {
       margin-bottom: 10px;
-      font: 700 24px 'Space Grotesk', sans-serif;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.4vw, 38px);
+      font-weight: 500;
+      line-height: 1.08;
     }
-    .system-contact p { max-width: 700px; color: rgba(255, 255, 255, .86); }
-    .system-contact .contact-note { margin-top: 10px; font-size: 14px; }
+
+    .system-contact p {
+      max-width: 680px;
+      color: rgba(250, 247, 242, 0.82);
+    }
+
+    .system-contact .contact-note {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .system-contact .contact-note a {
+      color: #e7d3b7;
+      text-decoration: underline;
+    }
+
     .system-contact .btn-contact {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       min-height: 48px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      color: #172554;
-      background: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      color: var(--espresso);
+      background: #faf7f2;
       font-weight: 700;
       white-space: nowrap;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
+
     .system-contact .btn-contact:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(15, 23, 42, .2);
+      background: #e7dfd3;
     }
-    .system-details {
-      margin-top: 72px;
-      padding: clamp(26px, 4vw, 44px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, .82);
-      box-shadow: 0 16px 40px rgba(15, 23, 42, .06);
-    }
-    .system-overview {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
-      align-items: center;
-      gap: clamp(24px, 5vw, 56px);
-      max-width: 1000px;
-      margin: 0 auto 72px;
-      padding: clamp(24px, 4vw, 40px);
-      border: 1px solid rgba(59, 130, 246, .16);
-      border-radius: 24px;
-      background:
-        radial-gradient(ellipse at 100% 0, rgba(34, 211, 238, .09), transparent 44%),
-        linear-gradient(140deg, #fff, #f3f8ff);
-      box-shadow: 0 20px 56px rgba(30, 64, 175, .08);
-    }
-    .system-overview h2 {
-      margin-bottom: 12px;
-      font: 700 clamp(25px, 3vw, 34px)/1.15 'Space Grotesk', sans-serif;
-    }
-    .system-overview p { color: var(--text-secondary); }
-    .system-overview-points { display: grid; gap: 12px; }
-    .system-overview-point {
-      display: grid;
-      grid-template-columns: 38px 1fr;
-      align-items: center;
-      gap: 12px;
-      padding: 14px;
-      border: 1px solid rgba(59, 130, 246, .12);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .76);
-    }
-    .system-overview-point span {
-      display: grid;
-      width: 36px;
-      height: 36px;
-      place-items: center;
-      border: 1px solid rgba(34, 211, 238, .28);
-      border-radius: 11px;
-      color: #0369a1;
-      background: linear-gradient(145deg, rgba(34, 211, 238, .14), rgba(59, 130, 246, .12));
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .system-overview-point p { color: #334155; font-size: 13px; font-weight: 600; }
-    .system-details-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; }
-    .system-details-heading h2 {
-      margin-bottom: 12px;
-      font: 700 clamp(28px, 4vw, 40px)/1.15 'Space Grotesk', sans-serif;
-    }
-    .system-details-heading p { color: var(--text-secondary); }
-    .system-benefits, .system-capabilities {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .system-benefit, .system-capability {
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: #fff;
-    }
-    .system-benefit h3, .system-capability h3 {
-      margin-bottom: 8px;
-      font: 700 18px 'Space Grotesk', sans-serif;
-    }
-    .system-benefit p, .system-capability p { color: var(--text-secondary); font-size: 14px; }
-    .system-details-subheading {
-      margin: 34px 0 16px;
-      font: 700 22px 'Space Grotesk', sans-serif;
-      text-align: center;
-    }
-    .system-investment {
-      margin-top: 26px;
-      padding: 22px;
-      border-left: 4px solid #10b981;
-      border-radius: 12px;
-      background: #ecfdf5;
-    }
-    .system-investment h3 { margin-bottom: 6px; font: 700 18px 'Space Grotesk', sans-serif; }
-    .system-investment p { color: var(--text-secondary); font-size: 14px; }
-    .system-page #sistema-entrega {
-      isolation: isolate;
-      overflow: hidden;
-      overflow-anchor: none;
-      padding-top: 200px;
-    }
-    .system-page,
-    .system-page main {
-      overflow-anchor: none;
-    }
-    .system-page #sistema-entrega > .container {
-      position: relative;
-      z-index: 2;
-    }
-    .system-wave {
-      position: absolute;
-      z-index: 1;
-      top: 0;
-      left: 0;
-      width: 200%;
-      height: min(38vh, 320px);
-      pointer-events: none;
-      animation: system-wave-drift 18s ease-in-out infinite alternate;
-    }
-    .system-wave path { fill: url(#system-wave-gradient); }
-    .system-wave-back {
-      top: 16px;
-      opacity: .42;
-      animation-duration: 25s;
-      animation-direction: alternate-reverse;
-    }
-    .system-wave-back path { fill: #60a5fa; opacity: .23; }
-    @keyframes system-wave-drift {
-      from { transform: translateX(-2%); }
-      to { transform: translateX(-50%); }
-    }
-    @media (max-width: 700px) {
-      .system-page #sistema-entrega { padding-top: 155px; }
-      .system-overview {
-        grid-template-columns: 1fr;
-        margin-bottom: 48px;
+
+    @media (max-width: 1080px) {
+      .system-stage {
+        padding: 36px 26px;
       }
-      .system-benefits, .system-capabilities { grid-template-columns: 1fr; }
-      .system-details { margin-top: 48px; }
+      .hero-side-dock {
+        display: none;
+      }
+      .system-stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .system-hero-wrap {
+        padding: 12px 14px 36px;
+      }
+      .system-stage {
+        padding: 26px 18px;
+        border-radius: 24px;
+      }
+      .system-benefits,
+      .system-capabilities,
       .system-contact {
         grid-template-columns: 1fr;
-        padding: 26px 22px;
+      }
+      .system-contact {
         text-align: center;
       }
-      .system-contact .btn-contact { white-space: normal; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .system-wave { animation: none; }
+      .system-contact .btn-contact {
+        width: 100%;
+        white-space: normal;
+      }
     }
   </style>
 </head>
@@ -202,65 +420,109 @@
       <a href="index.html" class="logo" aria-label="NovaSphere, inicio">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40">
-          <rect x="1" y="1" width="38" height="38" rx="13" fill="currentColor"/>
-          <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#fff"/>
-          <circle cx="31" cy="9" r="3" fill="#a5f3fc"/>
+            <rect x="1" y="1" width="38" height="38" rx="12" fill="currentColor"/>
+            <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#faf7f2"/>
+            <circle cx="31" cy="9" r="3" fill="#c4a47c"/>
           </svg>
         </span>
         <span>Nova<span class="brand-light">Sphere</span></span>
       </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span>
+      </button>
+
       <nav class="nav-links" id="main-nav" aria-label="Navegación principal">
-        <a href="index.html#inicio">Somos desarrolladores de software</a>
-        <a href="index.html#nosotros">Nuestro enfoque</a>
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#nosotros">Enfoque</a>
         <a href="index.html#servicios">Soluciones</a>
-        <details class="nav-dropdown">
+        <details class="nav-dropdown" id="systemsDropdown">
           <summary aria-haspopup="true">Sistemas</summary>
           <div class="nav-dropdown-menu">
-            <a href="index.html#sistema-entrega" aria-current="page">Sistema de entrega</a>
+            <a href="sistema-entrega.html" aria-current="page">Sistema de entrega</a>
             <a href="sistema-ventas.html">Sistema de ventas</a>
           </div>
         </details>
-        <a href="index.html#como-trabajamos">Cómo trabajamos</a>
+        <a href="index.html#como-trabajamos">Proceso</a>
       </nav>
-      <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20de%20mi%20proyecto" target="_blank" rel="noopener noreferrer">Hablemos <span aria-hidden="true">↗</span></a>
+
+      <div class="nav-right-actions">
+        <a class="nav-icon-btn" href="index.html#diseno" title="Explorar estilos visuales" aria-label="Explorar estilos visuales">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20del%20sistema%20de%20entregas" target="_blank" rel="noopener noreferrer">
+          <span>Hablemos</span>
+          <span class="nav-cta-circle" aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="section tech-section" id="sistema-entrega">
-      <svg class="system-wave system-wave-back" viewBox="0 0 2880 320" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 170 C240 90 480 234 720 170 C960 106 1200 234 1440 170 C1680 90 1920 234 2160 170 C2400 106 2640 234 2880 170 V0 H0Z" />
-      </svg>
-      <svg class="system-wave" viewBox="0 0 2880 320" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="system-wave-gradient" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#3b82f6" />
-            <stop offset="100%" stop-color="#10b981" />
-          </linearGradient>
-        </defs>
-        <path d="M0 196 C240 132 480 270 720 196 C960 122 1200 270 1440 196 C1680 132 1920 270 2160 196 C2400 122 2640 270 2880 196 V0 H0Z" />
-      </svg>
+    <!-- HERO EDITORIAL -->
+    <section class="system-hero-wrap" id="resumen">
+      <div class="system-stage">
+        <aside class="hero-side-dock" aria-label="Accesos rápidos">
+          <a href="index.html#inicio" class="dock-item" title="Inicio" aria-label="Volver al inicio">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          </a>
+          <a href="#resumen" class="dock-item is-active" title="Resumen" aria-label="Resumen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          </a>
+          <a href="#componentes" class="dock-item" title="Panel y App" aria-label="Panel y App">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </a>
+          <a href="#flujo" class="dock-item" title="Flujo" aria-label="Flujo de entrega">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </a>
+          <a href="#beneficios" class="dock-item" title="Beneficios" aria-label="Beneficios">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </a>
+          <div class="dock-divider"></div>
+          <span class="dock-avatar" title="NovaSphere">NS</span>
+          <a href="app/index.html?demo=1" class="dock-demo-link">
+            <span class="dock-play-badge" aria-hidden="true">▶</span>
+            <span>Ver<br>App</span>
+          </a>
+        </aside>
+
+        <div class="system-stage-grid">
+          <div>
+            <span class="hero-eyebrow">Plataforma integral</span>
+            <h1 class="hero-title">Sistema de entrega <span class="gradient-text">a tu medida</span></h1>
+            <p class="hero-subtitle">
+              Una plataforma digital para organizar pedidos, coordinar repartidores y conocer el estado de cada entrega desde un mismo lugar.
+            </p>
+            <div class="system-hero-actions">
+              <a href="#componentes" class="btn-primary">Explorar módulos →</a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Cotizaci%C3%B3n%20Sistema%20de%20Entrega" target="_blank" rel="noopener noreferrer" class="btn-secondary">Solicitar cotización</a>
+            </div>
+          </div>
+
+          <section class="system-overview" aria-labelledby="system-overview-title">
+            <div>
+              <span class="section-tag">¿Qué es?</span>
+              <h2 id="system-overview-title">Un centro de control para tus entregas.</h2>
+              <p>El sistema reúne en un solo flujo la gestión desde la oficina y el trabajo de los repartidores. El equipo registra pedidos y organiza recorridos; el personal de reparto recibe sus asignaciones y actualiza cada visita desde la aplicación móvil.</p>
+            </div>
+            <div class="system-overview-points" aria-label="Componentes principales">
+              <div class="system-overview-point"><span>01</span><p>Pedidos, guías y asignaciones organizados.</p></div>
+              <div class="system-overview-point"><span>02</span><p>Seguimiento de rutas y estados de entrega.</p></div>
+              <div class="system-overview-point"><span>03</span><p>Registro de resultados, evidencias e incidencias.</p></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTES PRINCIPALES -->
+    <section class="system-section alt-bg" id="componentes">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Plataforma integral</span>
-          <h1 class="section-title">Sistema de entrega <span class="gradient-text">a tu medida</span></h1>
-          <p class="section-text">
-            Una plataforma digital para organizar pedidos, coordinar repartidores y conocer el estado de cada entrega desde un mismo lugar.
-          </p>
+          <span class="section-tag">Arquitectura conectada</span>
+          <h2 class="section-title">Oficina y ruta en <span class="gradient-text">sincronía.</span></h2>
+          <p class="section-text">Dos herramientas pensadas para trabajar juntas sin enredos.</p>
         </div>
-        <section class="system-overview" aria-labelledby="system-overview-title">
-          <div>
-            <span class="section-tag">¿Qué es?</span>
-            <h2 id="system-overview-title">Un centro de control para tus entregas.</h2>
-            <p>El sistema reúne en un solo flujo la gestión desde la oficina y el trabajo de los repartidores. El equipo registra pedidos y organiza recorridos; el personal de reparto recibe sus asignaciones y actualiza cada visita desde la aplicación móvil.</p>
-          </div>
-          <div class="system-overview-points" aria-label="Componentes principales">
-            <div class="system-overview-point"><span>01</span><p>Pedidos, guías y asignaciones organizados.</p></div>
-            <div class="system-overview-point"><span>02</span><p>Seguimiento de rutas y estados de entrega.</p></div>
-            <div class="system-overview-point"><span>03</span><p>Registro de resultados, evidencias e incidencias.</p></div>
-          </div>
-        </section>
 
         <div class="tech-grid">
           <article class="tech-card laptop-card">
@@ -289,7 +551,7 @@
           </article>
         </div>
 
-        <div class="steps-grid">
+        <div class="steps-grid" id="flujo">
           <article class="step">
             <div class="step-number">1</div>
             <h2 class="step-title">Crea las entregas</h2>
@@ -311,7 +573,13 @@
             <p>Registra firma, foto o incidencia desde la aplicación móvil.</p>
           </article>
         </div>
-        <section class="system-details" aria-labelledby="system-benefits-title">
+      </div>
+    </section>
+
+    <!-- BENEFICIOS Y CAPACIDADES -->
+    <section class="system-section" id="beneficios" aria-labelledby="system-benefits-title">
+      <div class="container">
+        <div class="system-details">
           <div class="system-details-heading">
             <span class="section-tag">Más control de principio a fin</span>
             <h2 id="system-benefits-title">Información clara para coordinar cada entrega.</h2>
@@ -331,6 +599,7 @@
               <p>Comparte guías y asignaciones con el equipo de reparto y mantiene la información vinculada a cada entrega.</p>
             </article>
           </div>
+
           <h3 class="system-details-subheading">Funciones que pueden adaptarse a tu operación</h3>
           <div class="system-capabilities">
             <article class="system-capability">
@@ -346,11 +615,13 @@
               <p>Evalúa opciones para consultar resultados o conectar otras herramientas, según el alcance acordado.</p>
             </article>
           </div>
-          <aside class="system-investment">
+
+          <aside class="system-investment" id="inversion">
             <h3>Implementación y costos</h3>
             <p>La configuración, las funciones y las integraciones se definen según tu operación. No publicamos una tarifa fija: preparamos cotizaciones en dólares (USD) después de conocer el alcance y las necesidades del proyecto.</p>
           </aside>
-        </section>
+        </div>
+
         <aside class="system-contact" aria-labelledby="system-contact-title">
           <div>
             <h2 id="system-contact-title">Cuéntanos qué necesitas</h2>
@@ -361,30 +632,41 @@
             </p>
             <p class="contact-note">Contacto: Alex · <a href="mailto:alexandrescruz7@gmail.com">alexandrescruz7@gmail.com</a></p>
           </div>
-          <a class="btn-contact" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com" target="_blank" rel="noopener noreferrer">Escribir a Alex</a>
+          <a class="btn-contact" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com" target="_blank" rel="noopener noreferrer">Escribir a Alex →</a>
         </aside>
       </div>
     </section>
   </main>
 
   <footer class="developer-contact">
-    <a href="index.html">Volver a NovaSphere</a>
+    <p><a href="index.html">Inicio</a> · <a href="sistema-ventas.html">Sistema de ventas</a> · <a href="nuestra-forma-de-trabajar.html">Nuestra forma de trabajar</a></p>
+    <p>© 2026 NovaSphere · Desarrollo de sistemas</p>
   </footer>
+
   <script>
     const menuButton = document.getElementById('hamburger');
     const menu = document.querySelector('.nav-links');
+    const systemsDropdown = document.getElementById('systemsDropdown');
+
     menuButton.addEventListener('click', () => {
       const expanded = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!expanded));
       menu.classList.toggle('open', !expanded);
     });
+
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         menu.classList.remove('open');
         menuButton.setAttribute('aria-expanded', 'false');
+        if (systemsDropdown) systemsDropdown.removeAttribute('open');
       });
     });
+
+    document.addEventListener('click', (event) => {
+      if (systemsDropdown && !systemsDropdown.contains(event.target)) {
+        systemsDropdown.removeAttribute('open');
+      }
+    });
   </script>
-  <script src="promo-motion.js"></script>
 </body>
 </html>
