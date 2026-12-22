@@ -4,371 +4,662 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Somos desarrolladores de software. Creamos sistemas web y aplicaciones a la medida para resolver necesidades reales de cada negocio." />
-  <meta name="theme-color" content="#f8fafc" />
+  <meta name="theme-color" content="#ede7de" />
   <title>NovaSphere — Desarrollo de sistemas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/novasphere-logo.svg" />
-  <link rel="stylesheet" href="styles.css?v=nav-refresh-20261113" />
-  <link rel="stylesheet" href="promo-motion.css?v=nav-refresh-20261113" />
+  <link rel="stylesheet" href="styles.css?v=editorial-2026" />
   <style>
-    .developer-hero {
+    /* ===== HERO EDITORIAL / BENTO ESTILO REFERENCIA ===== */
+    .editorial-hero-wrap {
+      padding: 20px 24px 56px;
+    }
+    .editorial-stage {
       position: relative;
-      isolation: isolate;
+      max-width: 1260px;
+      margin: 0 auto;
+      min-height: 670px;
+      padding: 36px 36px 32px 108px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       overflow: hidden;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 130px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 38px;
       background:
-        radial-gradient(ellipse at 80% 15%, rgba(59,130,246,.13), transparent 42%),
-        radial-gradient(ellipse at 15% 85%, rgba(16,185,129,.1), transparent 42%),
-        var(--bg);
-      text-align: center;
+        radial-gradient(ellipse 68% 72% at 80% 42%, rgba(217, 170, 108, 0.36), rgba(190, 152, 106, 0.14) 48%, transparent 74%),
+        radial-gradient(ellipse 55% 60% at 15% 20%, rgba(255, 255, 255, 0.92), transparent 65%),
+        linear-gradient(125deg, #f7f3ec 0%, #ede6da 52%, #dfd5c5 100%);
+      box-shadow:
+        0 30px 75px rgba(38, 29, 20, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
-    .developer-hero .hero-content { position: relative; z-index: 2; max-width: 900px; }
-    .developer-hero .hero-subtitle { max-width: 720px; }
-    .delivery-spotlight {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 24px;
-      width: min(100%, 800px);
-      margin: 36px auto 0;
-      padding: 24px 28px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .2);
-      border-radius: 22px;
-      color: #fff;
-      text-align: left;
-      background: linear-gradient(115deg, #0f172a, #172554 58%, #065f46);
-      box-shadow: 0 20px 48px rgba(15, 23, 42, .2);
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-    .delivery-spotlight::before {
-      position: absolute;
-      top: -90px;
-      right: 18%;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: rgba(59, 130, 246, .3);
-      filter: blur(55px);
-      content: "";
-      pointer-events: none;
-    }
-    .delivery-spotlight:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 26px 56px rgba(15, 23, 42, .26);
-    }
-    .delivery-spotlight:focus-visible {
-      outline: 3px solid #3b82f6;
-      outline-offset: 4px;
-    }
-    .spotlight-copy, .spotlight-arrow { position: relative; z-index: 1; }
-    .spotlight-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 8px;
-      color: #a7f3d0;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    .spotlight-label::before {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 14px rgba(52, 211, 153, .8);
-      content: "";
-    }
-    .spotlight-copy h2 {
-      margin-bottom: 5px;
-      font: 700 clamp(19px, 2.5vw, 24px)/1.25 'Space Grotesk', sans-serif;
-    }
-    .spotlight-copy p { color: rgba(255, 255, 255, .78); font-size: 14px; }
-    .spotlight-arrow {
-      display: grid;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, .28);
-      border-radius: 50%;
-      color: #fff;
-      background: rgba(255, 255, 255, .12);
-      font-size: 24px;
-      transition: transform .25s ease, background .25s ease;
-    }
-    .delivery-spotlight:hover .spotlight-arrow {
-      transform: translateX(4px);
-      background: rgba(255, 255, 255, .22);
-    }
-    .developer-wave {
-      position: absolute;
-      z-index: 1;
-      top: 0;
-      left: 0;
-      width: 200%;
-      height: min(38vh, 320px);
-      pointer-events: none;
-      animation: developer-wave-drift 18s ease-in-out infinite alternate;
-    }
-    .developer-wave path { fill: url(#developer-wave-gradient); }
-    .developer-wave-back {
-      top: 16px;
-      opacity: .42;
-      animation-duration: 25s;
-      animation-direction: alternate-reverse;
-    }
-    .developer-wave-back path { fill: #60a5fa; opacity: .23; }
-    @keyframes developer-wave-drift {
-      from { transform: translateX(-2%); }
-      to { transform: translateX(-50%); }
-    }
-    .developer-values {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      text-align: left;
-    }
-    .developer-value {
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(255,255,255,.72);
-    }
-    .developer-value h2 { margin-bottom: 8px; font: 700 20px 'Space Grotesk', sans-serif; }
-    .developer-value p { color: var(--text-secondary); font-size: 15px; }
-    .home-details { padding: 88px 24px; }
-    .home-details:nth-of-type(even) { background: #eef4ff; }
-    .home-container { width: min(100%, 1100px); margin: 0 auto; }
-    .home-details.home-product-section {
-      position: relative;
-      overflow: hidden;
-      color: #0f172a;
-      background:
-        radial-gradient(ellipse at 10% 12%, rgba(34,211,238,.1), transparent 34%),
-        radial-gradient(ellipse at 92% 84%, rgba(59,130,246,.1), transparent 38%),
-        linear-gradient(145deg, #fff, #f8fbff 58%, #f0fdf9);
-    }
-    .home-details.home-product-section::before {
+
+    /* Escena arquitectónica-tech cálida en el fondo derecho */
+    .stage-visual-backdrop {
       position: absolute;
       inset: 0;
-      background-image: linear-gradient(rgba(59,130,246,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,.045) 1px, transparent 1px);
-      background-size: 44px 44px;
-      content: "";
       pointer-events: none;
-      mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 84%, transparent);
-    }
-    .home-details.home-product-section > .home-container { position: relative; z-index: 1; }
-    .home-details.home-product-section:nth-of-type(even) {
-      background:
-        radial-gradient(ellipse at 10% 12%, rgba(34,211,238,.08), transparent 34%),
-        radial-gradient(ellipse at 92% 84%, rgba(59,130,246,.08), transparent 38%),
-        linear-gradient(145deg, #f4f8ff, #edf4ff 58%, #f0fdf9);
-    }
-    .home-details.home-product-section .home-section-heading h2 { color: #0f172a; }
-    .home-details.home-product-section .home-section-heading p { color: #475569; }
-    .home-details.home-product-section .section-tag {
-      color: #0369a1;
-      border: 1px solid rgba(14,165,233,.2);
-      background: rgba(14,165,233,.08);
-    }
-    .delivery-info-grid,
-    .delivery-flow-grid,
-    .work-process-grid,
-    .work-principles-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .delivery-info-card,
-    .delivery-flow-card,
-    .work-process-card,
-    .work-principle-card {
-      position: relative;
+      z-index: 0;
       overflow: hidden;
-      padding: 24px;
-      border: 1px solid rgba(15,23,42,.1);
-      border-radius: 18px;
-      background: rgba(255,255,255,.88);
-      box-shadow: 0 12px 30px rgba(15,23,42,.06), inset 0 1px 0 rgba(255,255,255,.9);
-      backdrop-filter: blur(12px);
     }
-    .delivery-info-card::before,
-    .delivery-flow-card::before,
-    .work-process-card::before,
-    .work-principle-card::before {
+    .stage-arch-pavilion {
       position: absolute;
-      top: 0;
+      right: -2%;
+      top: 6%;
+      width: min(62%, 720px);
+      height: 82%;
+      opacity: 0.95;
+    }
+    .stage-legibility-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(246, 242, 235, 0.95) 0%, rgba(246, 242, 235, 0.82) 38%, rgba(246, 242, 235, 0.18) 68%, transparent 100%);
+    }
+
+    /* Dock vertical izquierdo */
+    .hero-side-dock {
+      position: absolute;
       left: 24px;
-      width: 52px;
-      height: 2px;
-      background: linear-gradient(90deg, #22d3ee, #60a5fa, transparent);
-      content: "";
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 252, 247, 0.72);
+      box-shadow: 0 16px 38px rgba(38, 29, 20, 0.08);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
     }
-    .delivery-info-card h3,
-    .delivery-flow-card h3,
-    .work-process-card h3,
-    .work-principle-card h3 {
-      margin-bottom: 9px;
-      color: #0f172a;
-      font: 700 18px/1.3 'Space Grotesk', sans-serif;
-    }
-    .delivery-info-card p,
-    .delivery-flow-card p,
-    .work-process-card p,
-    .work-principle-card p { color: #475569; font-size: 14px; }
-    .delivery-info-icon {
+    .dock-item {
       display: grid;
-      width: 42px;
-      height: 42px;
-      margin-bottom: 17px;
+      width: 40px;
+      height: 40px;
       place-items: center;
-      border: 1px solid rgba(59,130,246,.16);
-      border-radius: 13px;
-      color: #0369a1;
-      background: linear-gradient(145deg, rgba(34,211,238,.16), rgba(59,130,246,.12));
-      box-shadow: 0 0 22px rgba(34,211,238,.08);
-      font-size: 20px;
+      border-radius: 50%;
+      color: var(--text-secondary);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .delivery-flow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 40px; }
-    .delivery-flow-card > span,
-    .work-process-card > span {
+    .dock-item:hover {
+      background: rgba(30, 27, 24, 0.08);
+      color: var(--espresso);
+      transform: scale(1.06);
+    }
+    .dock-item.is-active {
+      background: var(--espresso);
+      color: #faf7f2;
+      box-shadow: 0 8px 18px rgba(30, 27, 24, 0.22);
+    }
+    .dock-divider {
+      width: 22px;
+      height: 1px;
+      background: rgba(30, 27, 24, 0.1);
+      margin: 2px 0;
+    }
+    .dock-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #c4a47c, #5c462e);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 14px rgba(30, 27, 24, 0.14);
+    }
+    .dock-demo-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 2px 6px;
+      color: var(--espresso);
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .dock-play-badge {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(30, 27, 24, 0.12);
+      font-size: 10px;
+      padding-left: 2px;
+      box-shadow: 0 4px 10px rgba(30, 27, 24, 0.08);
+    }
+
+    /* Bloque principal del Hero */
+    .stage-top-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-top: 14px;
+    }
+    .stage-copy {
+      max-width: 540px;
+    }
+    .stage-eyebrow {
       display: inline-flex;
-      margin-bottom: 16px;
-      color: #0284c7;
-      font: 700 13px 'Space Grotesk', sans-serif;
-      letter-spacing: .12em;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
-    .work-process-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .work-principles-grid { margin-top: 18px; }
-    .home-product-cta {
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 6.2vw, 82px);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--espresso);
+      margin-bottom: 20px;
+    }
+    .stage-title span {
+      color: var(--bronze);
+      font-weight: 600;
+    }
+    .stage-subtitle {
+      max-width: 440px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .stage-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .stage-play-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--espresso);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      background: rgba(255, 252, 247, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .stage-play-cta:hover { background: #fff; transform: translateY(-2px); }
+    .stage-play-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(30, 27, 24, 0.14);
+      font-size: 10px;
+      padding-left: 2px;
+    }
+
+    .stage-right-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: right;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(30, 27, 24, 0.72);
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 252, 247, 0.45);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Bento inferior de 3 tarjetas */
+    .stage-bento-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.55fr 1.15fr 0.88fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* 1) Tarjeta Destacada Interactiva */
+    .bento-featured {
+      display: grid;
+      grid-template-columns: 175px minmax(0, 1fr);
+      gap: 18px;
+      padding: 14px;
+      border-radius: 26px;
+      background: rgba(252, 249, 244, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 44px rgba(38, 29, 20, 0.11);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .bento-thumb {
+      position: relative;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(217, 170, 108, 0.45), transparent 55%),
+        linear-gradient(145deg, #2b2621, #191613);
+    }
+    .bento-thumb-badge {
+      align-self: flex-start;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .bento-thumb-graphic {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bento-mini-dots {
+      display: flex;
+      align-items: center;
+    }
+    .bento-mini-dots span {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: #8c6b43;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      margin-left: -6px;
+    }
+    .bento-mini-dots span:first-child { margin-left: 0; background: #3f3831; }
+    .bento-thumb-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--espresso);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bento-featured-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 4px 4px 0;
+    }
+    .bento-featured-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .bento-featured-body h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--espresso);
+    }
+    .bento-counter {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .bento-featured-body p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 8px 0 10px;
+    }
+    .bento-featured-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--espresso);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bento-featured-link:hover { color: var(--bronze); }
+    .bento-featured-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      margin-top: 32px;
-      padding: 24px 26px;
-      border: 1px solid rgba(59,130,246,.16);
-      border-radius: 18px;
-      background: linear-gradient(100deg, rgba(34,211,238,.09), rgba(59,130,246,.08), rgba(16,185,129,.07));
+      margin-top: 10px;
     }
-    .home-product-cta p { color: #334155; }
-    .home-product-cta .btn-primary { flex: 0 0 auto; padding: 12px 20px; }
-    .home-product-section .section-tag + h2 { margin-top: 2px; }
+    .bento-indicators {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bento-indicators span {
+      width: 10px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(30, 27, 24, 0.2);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .bento-indicators span.active {
+      width: 22px;
+      background: var(--espresso);
+    }
+    .bento-arrows {
+      display: flex;
+      gap: 6px;
+    }
+    .bento-arrow-btn {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(30, 27, 24, 0.14);
+      background: #fff;
+      color: var(--espresso);
+      font-size: 13px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .bento-arrow-btn.primary {
+      background: var(--espresso);
+      color: #faf7f2;
+      border-color: var(--espresso);
+    }
+    .bento-arrow-btn:hover { transform: scale(1.06); }
+
+    /* 2) Tarjeta Central Glass de Capacidades */
+    .bento-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 12px;
+      padding: 20px 22px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(247, 243, 236, 0.62);
+      box-shadow: 0 18px 40px rgba(38, 29, 20, 0.08);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+    .bento-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bento-metric-icon {
+      width: 26px;
+      height: 26px;
+      color: var(--espresso);
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+    .bento-metric-item strong {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--espresso);
+    }
+    .bento-metric-item span {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    /* 3) Tarjeta Oscura Derecha */
+    .bento-vision {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-radius: 26px;
+      color: #faf7f2;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(196, 164, 124, 0.25), transparent 55%),
+        linear-gradient(155deg, #27221d, #161412);
+      box-shadow: 0 22px 46px rgba(22, 20, 18, 0.25);
+      transition: transform 0.25s ease;
+    }
+    .bento-vision:hover { transform: translateY(-4px); }
+    .bento-vision-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bento-vision-orb {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e7d3b7, #7c5f3d);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+    .bento-vision-arrow {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: #faf7f2;
+      color: var(--espresso);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .bento-vision h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.12;
+      margin: 16px 0 6px;
+    }
+    .bento-vision p {
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.72);
+      line-height: 1.45;
+    }
+
+    /* ===== SECCIONES INFERIORES CON EL MISMO LENGUAJE VISUAL ===== */
+    .home-details { padding: 84px 24px; }
+    .home-details:nth-of-type(even) { background: rgba(255, 252, 247, 0.52); }
+    .home-container { width: min(100%, 1140px); margin: 0 auto; }
     .home-section-heading { max-width: 720px; margin: 0 auto 44px; text-align: center; }
-    .home-section-heading .section-tag { margin-bottom: 14px; }
     .home-section-heading h2 {
       margin-bottom: 14px;
-      font: 700 clamp(30px, 4.5vw, 46px)/1.15 'Space Grotesk', sans-serif;
-      letter-spacing: -1.2px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
     }
-    .home-section-heading p { color: var(--text-secondary); font-size: 17px; }
+    .home-section-heading p { color: var(--text-secondary); font-size: 16.5px; }
+
     .about-panel {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
-      gap: 40px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+      gap: 36px;
       align-items: center;
-      padding: clamp(26px, 5vw, 52px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: rgba(255,255,255,.8);
-      box-shadow: 0 18px 48px rgba(15,23,42,.07);
+      padding: clamp(26px, 5vw, 50px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      background: rgba(255, 252, 247, 0.78);
+      box-shadow: var(--shadow-soft);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
     }
-    .about-panel h3 { margin-bottom: 14px; font: 700 26px/1.2 'Space Grotesk', sans-serif; }
+    .about-panel h3 {
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
     .about-panel p { color: var(--text-secondary); }
     .about-panel p + p { margin-top: 12px; }
     .about-highlight {
-      padding: 24px;
-      border-radius: 18px;
-      color: #fff;
-      background: linear-gradient(145deg, #172554, #2563eb 62%, #059669);
+      padding: 28px;
+      border-radius: 22px;
+      color: #faf7f2;
+      background: linear-gradient(145deg, #2b2520, #191613);
+      box-shadow: 0 20px 44px rgba(30, 27, 24, 0.18);
     }
-    .about-highlight strong { display: block; margin-bottom: 8px; font: 700 20px 'Space Grotesk', sans-serif; }
-    .about-highlight p { color: rgba(255,255,255,.84); font-size: 14px; }
-    .services-grid, .outcomes-grid {
+    .about-highlight strong {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: #e7d3b7;
+    }
+    .about-highlight p { color: rgba(250, 247, 242, 0.82); font-size: 14px; }
+
+    .services-grid,
+    .outcomes-grid,
+    .delivery-info-grid,
+    .work-principles-grid,
+    .visual-style-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
-    .service-card, .outcome-card {
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(255,255,255,.82);
-      transition: transform .2s ease, box-shadow .2s ease;
+    .delivery-flow-grid,
+    .work-process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
     }
-    .service-card:hover, .outcome-card:hover {
+    .service-card,
+    .outcome-card,
+    .delivery-info-card,
+    .delivery-flow-card,
+    .work-process-card,
+    .work-principle-card,
+    .design-option {
+      position: relative;
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 22px;
+      background: rgba(255, 252, 247, 0.78);
+      box-shadow: var(--shadow-card);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-card:hover,
+    .outcome-card:hover,
+    .delivery-info-card:hover,
+    .delivery-flow-card:hover,
+    .work-process-card:hover,
+    .visual-style-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 32px rgba(15,23,42,.1);
+      box-shadow: 0 20px 42px rgba(38, 29, 20, 0.11);
     }
-    .service-icon {
+    .service-icon,
+    .delivery-info-icon {
       display: grid;
       width: 42px;
       height: 42px;
       margin-bottom: 18px;
       place-items: center;
       border-radius: 13px;
-      color: #1d4ed8;
-      background: rgba(59,130,246,.12);
-      font-size: 21px;
+      color: var(--espresso);
+      background: rgba(140, 107, 67, 0.14);
+      font-size: 18px;
     }
-    .service-card h3, .outcome-card h3 { margin-bottom: 8px; font: 700 18px 'Space Grotesk', sans-serif; }
-    .service-card p, .outcome-card p { color: var(--text-secondary); font-size: 14px; }
-    .outcome-card { border-top: 3px solid #3b82f6; }
-    .outcome-card:nth-child(2) { border-top-color: #10b981; }
-    .outcome-card:nth-child(3) { border-top-color: #84cc16; }
-    .pricing-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+    .delivery-flow-card > span,
+    .work-process-card > span {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--bronze);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+    .service-card h3,
+    .outcome-card h3,
+    .delivery-info-card h3,
+    .delivery-flow-card h3,
+    .work-process-card h3,
+    .work-principle-card h3,
+    .design-option h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .service-card p,
+    .outcome-card p,
+    .delivery-info-card p,
+    .delivery-flow-card p,
+    .work-process-card p,
+    .work-principle-card p,
+    .design-option p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .outcome-card { border-top: 3px solid var(--bronze); }
+    .outcome-card:nth-child(2) { border-top-color: var(--espresso); }
+    .outcome-card:nth-child(3) { border-top-color: var(--bronze-light); }
+
+    .home-product-cta {
+      display: flex;
       align-items: center;
-      gap: 28px;
-      padding: clamp(26px, 5vw, 48px);
-      border-radius: 24px;
-      color: #fff;
-      background: linear-gradient(120deg, #0f172a, #172554 58%, #065f46);
-      box-shadow: 0 20px 48px rgba(15,23,42,.18);
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 28px;
+      padding: 24px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      background: rgba(255, 252, 247, 0.72);
+      box-shadow: var(--shadow-card);
     }
-    .pricing-panel .section-tag { color: #a7f3d0; background: rgba(16,185,129,.18); }
-    .pricing-panel h2 { margin-bottom: 12px; font: 700 clamp(26px, 4vw, 36px)/1.15 'Space Grotesk', sans-serif; }
-    .pricing-panel p { max-width: 680px; color: rgba(255,255,255,.8); }
-    .pricing-factors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .pricing-factors span {
-      padding: 7px 11px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 999px;
-      color: rgba(255,255,255,.9);
-      background: rgba(255,255,255,.08);
-      font-size: 12px;
-    }
-    .pricing-panel .btn-primary { white-space: nowrap; background: #fff; color: #172554; }
-    .pricing-panel .btn-primary:hover { background: #eff6ff; box-shadow: 0 8px 24px rgba(255,255,255,.18); }
-    .home-cta { text-align: center; }
-    .home-cta .btn-primary { display: inline-flex; margin-top: 20px; }
-    .visual-design-section { background: linear-gradient(145deg, #eef4ff, #f0fdf4); }
-    .visual-style-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
+    .home-product-cta p { color: var(--text-secondary); }
+
     .visual-style-card {
       overflow: hidden;
-      border: 1px solid rgba(15,23,42,.1);
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 14px 36px rgba(15,23,42,.07);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .visual-style-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 42px rgba(15,23,42,.12);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 24px;
+      background: #faf7f2;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .style-preview {
       min-height: 152px;
@@ -377,71 +668,90 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .style-preview.light { color: #172554; background: linear-gradient(135deg, #eff6ff, #fff); }
-    .style-preview.vibrant { color: #fff; background: linear-gradient(135deg, #4f46e5, #ec4899); }
-    .style-preview.natural { color: #183b35; background: linear-gradient(135deg, #d1fae5, #fef3c7); }
+    .style-preview.light { color: #1c1917; background: linear-gradient(135deg, #f6f2eb, #e8dfd1); }
+    .style-preview.vibrant { color: #fff; background: linear-gradient(135deg, #2d2620, #8c6b43); }
+    .style-preview.natural { color: #182c25; background: linear-gradient(135deg, #dce6dc, #f4eee1); }
     .preview-browser { display: flex; gap: 5px; }
-    .preview-browser span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .55; }
-    .preview-heading { font: 700 22px/1.15 'Space Grotesk', sans-serif; }
+    .preview-browser span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.45; }
+    .preview-heading { font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.05; }
     .preview-button {
       align-self: flex-start;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      color: #fff;
-      background: #2563eb;
+      color: #faf7f2;
+      background: var(--espresso);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
     }
-    .vibrant .preview-button { color: #4f46e5; background: #fff; }
-    .natural .preview-button { color: #fff; background: #15803d; }
+    .vibrant .preview-button { color: var(--espresso); background: #faf7f2; }
+    .natural .preview-button { color: #faf7f2; background: #2d4739; }
     .style-card-copy { padding: 20px; }
-    .style-card-copy h3 { margin-bottom: 6px; font: 700 18px 'Space Grotesk', sans-serif; }
+    .style-card-copy h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 6px; }
     .style-card-copy p { color: var(--text-secondary); font-size: 14px; }
-    .palette-swatches { display: flex; gap: 7px; margin-top: 13px; }
-    .palette-swatches span { width: 24px; height: 24px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(15,23,42,.12); }
-    .design-options {
+    .palette-swatches { display: flex; gap: 7px; margin-top: 14px; }
+    .palette-swatches span { width: 22px; height: 22px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(30, 27, 24, 0.14); }
+    .design-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+
+    .pricing-panel {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 24px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 28px;
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: 28px;
+      color: #faf7f2;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(196, 164, 124, 0.28), transparent 50%),
+        linear-gradient(125deg, #1e1b18, #2f2923);
+      box-shadow: 0 26px 56px rgba(28, 25, 23, 0.2);
     }
-    .design-option {
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: rgba(255,255,255,.8);
+    .pricing-panel .section-tag { color: #e7d3b7; border-color: rgba(231, 211, 183, 0.35); background: rgba(255, 255, 255, 0.08); }
+    .pricing-panel h2 {
+      margin-bottom: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.08;
     }
-    .design-option h3 { margin-bottom: 7px; font: 700 17px 'Space Grotesk', sans-serif; }
-    .design-option p { color: var(--text-secondary); font-size: 14px; }
-    .developer-contact { padding: 32px 24px 64px; text-align: center; color: var(--text-muted); }
-    @media (max-width: 700px) {
-      .developer-values { grid-template-columns: 1fr; }
-      .developer-value { text-align: center; }
-      .developer-wave { height: 260px; }
-      .delivery-spotlight { gap: 14px; padding: 21px; }
-      .spotlight-arrow { width: 40px; height: 40px; }
-      .home-details { padding: 68px 20px; }
-      .about-panel, .pricing-panel { grid-template-columns: 1fr; }
-      .services-grid, .outcomes-grid { grid-template-columns: 1fr; }
-      .visual-style-grid, .design-options { grid-template-columns: 1fr; }
-      .pricing-panel .btn-primary { justify-self: start; white-space: normal; }
+    .pricing-panel p { max-width: 660px; color: rgba(250, 247, 242, 0.8); }
+    .pricing-factors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pricing-factors span {
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      color: rgba(250, 247, 242, 0.9);
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+    }
+    .pricing-panel .btn-primary { background: #faf7f2; color: var(--espresso); border-color: #faf7f2; }
+    .pricing-panel .btn-primary:hover { background: #e7dfd3; }
+
+    /* RESPONSIVE HERO BENTO */
+    @media (max-width: 1080px) {
+      .editorial-stage { padding: 28px 24px 24px 24px; }
+      .hero-side-dock { display: none; }
+      .stage-bento-grid { grid-template-columns: 1fr; }
+      .bento-featured { grid-template-columns: 150px minmax(0, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .editorial-hero-wrap { padding: 12px 14px 40px; }
+      .editorial-stage { padding: 24px 18px; border-radius: 24px; gap: 26px; }
+      .stage-top-row { flex-direction: column; }
+      .stage-right-tags { text-align: left; flex-direction: row; flex-wrap: wrap; gap: 10px; }
+      .bento-featured { grid-template-columns: 1fr; }
+      .bento-thumb { min-height: 120px; }
+      .bento-metrics { grid-template-columns: 1fr; gap: 16px; }
+      .about-panel,
+      .pricing-panel,
+      .services-grid,
+      .outcomes-grid,
       .delivery-info-grid,
       .delivery-flow-grid,
       .work-process-grid,
-      .work-principles-grid { grid-template-columns: 1fr; }
-      .home-product-cta { align-items: stretch; flex-direction: column; }
-      .home-product-cta .btn-primary { align-self: flex-start; }
-    }
-    @media (min-width: 701px) and (max-width: 950px) {
-      .services-grid, .outcomes-grid, .visual-style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .delivery-flow-grid,
-      .work-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .developer-wave,
-      .delivery-spotlight,
-      .spotlight-arrow { animation: none; }
-      .delivery-spotlight, .spotlight-arrow { transition: none; }
+      .work-principles-grid,
+      .visual-style-grid,
+      .design-options { grid-template-columns: 1fr; }
+      .home-product-cta { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -451,17 +761,21 @@
       <a href="index.html" class="logo" aria-label="NovaSphere, inicio">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40">
-          <rect x="1" y="1" width="38" height="38" rx="13" fill="currentColor"/>
-          <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#fff"/>
-          <circle cx="31" cy="9" r="3" fill="#a5f3fc"/>
+            <rect x="1" y="1" width="38" height="38" rx="12" fill="currentColor"/>
+            <path d="M11 28V12h4l10 10V12h4v16h-4L15 18v10z" fill="#faf7f2"/>
+            <circle cx="31" cy="9" r="3" fill="#c4a47c"/>
           </svg>
         </span>
         <span>Nova<span class="brand-light">Sphere</span></span>
       </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span>
+      </button>
+
       <nav class="nav-links" id="main-nav" aria-label="Navegación principal">
-        <a href="#inicio">Somos desarrolladores de software</a>
-        <a href="#nosotros">Nuestro enfoque</a>
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#nosotros">Enfoque</a>
         <a href="#servicios">Soluciones</a>
         <details class="nav-dropdown">
           <summary aria-haspopup="true">Sistemas</summary>
@@ -470,96 +784,188 @@
             <a href="sistema-ventas.html">Sistema de ventas</a>
           </div>
         </details>
-        <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#como-trabajamos">Proceso</a>
       </nav>
-      <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20de%20mi%20proyecto" target="_blank" rel="noopener noreferrer">Hablemos <span aria-hidden="true">↗</span></a>
+
+      <div class="nav-right-actions">
+        <a class="nav-icon-btn" href="#diseno" title="Explorar estilos visuales" aria-label="Explorar estilos visuales">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20de%20mi%20proyecto" target="_blank" rel="noopener noreferrer">
+          <span>Hablemos</span>
+          <span class="nav-cta-circle" aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="developer-hero" id="inicio">
-      <svg class="developer-wave developer-wave-back" viewBox="0 0 2880 320" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 170 C240 90 480 234 720 170 C960 106 1200 234 1440 170 C1680 90 1920 234 2160 170 C2400 106 2640 234 2880 170 V0 H0Z" />
-      </svg>
-      <svg class="developer-wave" viewBox="0 0 2880 320" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="developer-wave-gradient" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#3b82f6" />
-            <stop offset="100%" stop-color="#10b981" />
-          </linearGradient>
-        </defs>
-        <path d="M0 196 C240 132 480 270 720 196 C960 122 1200 270 1440 196 C1680 132 1920 270 2160 196 C2400 122 2640 270 2880 196 V0 H0Z" />
-      </svg>
-      <div class="ai-scene" aria-hidden="true">
-        <div class="ai-orbit ai-orbit-one"><span></span></div>
-        <div class="ai-orbit ai-orbit-two"><span></span></div>
-        <div class="ai-orbit ai-orbit-three"><span></span></div>
-        <div class="ai-core">
-          <svg viewBox="0 0 100 100" focusable="false">
-            <path d="M50 17 70 29 78 51 66 73 43 81 24 65 21 42 36 25Z" />
-            <path d="m25 43 25 7 28 1M37 27l13 23 16 23M70 30 50 50 43 79" />
-            <circle cx="50" cy="50" r="5" />
-            <circle cx="50" cy="17" r="3" />
-            <circle cx="70" cy="29" r="3" />
-            <circle cx="78" cy="51" r="3" />
-            <circle cx="66" cy="73" r="3" />
-            <circle cx="43" cy="81" r="3" />
-            <circle cx="24" cy="65" r="3" />
-            <circle cx="21" cy="42" r="3" />
-            <circle cx="36" cy="25" r="3" />
+    <!-- HERO EDITORIAL TIPO BENTO (REFERENCIA VISUAL) -->
+    <section class="editorial-hero-wrap" id="inicio">
+      <div class="editorial-stage">
+        <!-- Fondo arquitectónico-tech cálido SVG -->
+        <div class="stage-visual-backdrop" aria-hidden="true">
+          <svg class="stage-arch-pavilion" viewBox="0 0 760 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="sunGlow" cx="55%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#f5d093" stop-opacity="0.72"/>
+                <stop offset="55%" stop-color="#c4955a" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#ede6da" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="glassCurve" x1="160" y1="80" x2="680" y2="420" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+                <stop offset="50%" stop-color="#ede3d4" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#8c6b43" stop-opacity="0.32"/>
+              </linearGradient>
+              <linearGradient id="darkInterior" x1="280" y1="160" x2="680" y2="410" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3c2f21" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#1c1917" stop-opacity="0.92"/>
+              </linearGradient>
+            </defs>
+            <circle cx="460" cy="250" r="260" fill="url(#sunGlow)"/>
+            <!-- Silueta de arquitectura curva minimalista + interfaz flotante -->
+            <ellipse cx="485" cy="175" rx="255" ry="74" fill="url(#glassCurve)" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>
+            <path d="M265 186C265 160 660 155 695 190V370C695 392 265 392 265 370V186Z" fill="url(#darkInterior)"/>
+            <!-- Ventanas luminosas interiores -->
+            <rect x="305" y="205" width="110" height="145" rx="8" fill="rgba(255,220,168,0.22)" stroke="rgba(255,255,255,0.25)"/>
+            <rect x="432" y="205" width="128" height="145" rx="8" fill="rgba(255,214,150,0.34)" stroke="rgba(255,255,255,0.3)"/>
+            <rect x="576" y="205" width="95" height="145" rx="8" fill="rgba(255,205,135,0.2)" stroke="rgba(255,255,255,0.22)"/>
+            <!-- Segundo nivel curvo -->
+            <ellipse cx="500" cy="272" rx="235" ry="30" fill="rgba(247,243,236,0.85)" stroke="rgba(255,255,255,0.9)"/>
+            <!-- Reflejo de agua/superficie -->
+            <path d="M180 392H735V435C620 450 320 450 180 422V392Z" fill="rgba(140,107,67,0.16)"/>
+            <!-- Nodos conectados sutiles -->
+            <circle cx="360" cy="255" r="4" fill="#faf7f2"/>
+            <circle cx="496" cy="240" r="5" fill="#f5d093"/>
+            <circle cx="622" cy="268" r="4" fill="#faf7f2"/>
+            <path d="M360 255L496 240L622 268" stroke="rgba(250,247,242,0.55)" stroke-width="1.4" stroke-dasharray="4 4"/>
           </svg>
-          <span>AI</span>
+          <div class="stage-legibility-veil"></div>
         </div>
-        <div class="ai-float-card ai-float-card-one">
-          <span class="ai-card-icon" aria-hidden="true">✦</span>
-          <span><strong>IA creativa</strong><small>Ideas en movimiento</small></span>
-        </div>
-        <div class="ai-float-card ai-float-card-two">
-          <span class="ai-live-dot"></span>
-          <span><strong>Sistemas conectados</strong><small>Todo en sincronía</small></span>
-        </div>
-        <span class="ai-scene-spark ai-scene-spark-one">✦</span>
-        <span class="ai-scene-spark ai-scene-spark-two">✧</span>
-      </div>
-      <div class="hero-content">
-        <p class="hero-eyebrow">Somos desarrolladores de software</p>
-        <h1 class="hero-title">
-          Creamos tecnología<br />
-          <span class="gradient-text">para resolver necesidades reales.</span>
-        </h1>
-        <p class="hero-subtitle">
-          Diseñamos y construimos sistemas digitales pensando en las personas
-          y en la forma de trabajar de cada negocio. Convertimos ideas y procesos
-          en herramientas claras, útiles y preparadas para crecer.
-        </p>
-        <div class="hero-actions">
-          <a href="#sistema-entrega" class="btn-primary">Conoce nuestro sistema de entrega</a>
-          <a href="#como-trabajamos" class="btn-secondary">Nuestra forma de trabajar</a>
-        </div>
-        <a class="delivery-spotlight" href="#sistema-entrega" aria-label="Conoce nuestro sistema de entregas con seguimiento GPS">
-          <div class="spotlight-copy">
-            <span class="spotlight-label">Solución destacada</span>
-            <h2>Cada entrega, bajo control.</h2>
-            <p>Coordina pedidos y sigue tus entregas con herramientas diseñadas para tu operación.</p>
+
+        <!-- Dock Vertical Flotante Izquierdo -->
+        <aside class="hero-side-dock" aria-label="Accesos rápidos">
+          <a href="#inicio" class="dock-item is-active" title="Inicio" aria-label="Inicio">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          </a>
+          <a href="#nosotros" class="dock-item" title="Nuestro enfoque" aria-label="Nuestro enfoque">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </a>
+          <a href="#servicios" class="dock-item" title="Soluciones" aria-label="Soluciones">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </a>
+          <a href="#sistema-entrega" class="dock-item" title="Sistema de entrega" aria-label="Sistema de entrega">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          </a>
+          <a href="#como-trabajamos" class="dock-item" title="Cómo trabajamos" aria-label="Cómo trabajamos">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </a>
+          <div class="dock-divider"></div>
+          <span class="dock-avatar" title="NovaSphere">NS</span>
+          <a href="demo-sistema-ventas.html" class="dock-demo-link">
+            <span class="dock-play-badge" aria-hidden="true">▶</span>
+            <span>Ver<br>Demo</span>
+          </a>
+        </aside>
+
+        <!-- Contenido Superior del Hero -->
+        <div class="stage-top-row">
+          <div class="stage-copy">
+            <p class="stage-eyebrow">Software — Sistemas Web — Apps</p>
+            <h1 class="stage-title">Sistemas<br>Que <span>Impulsan</span></h1>
+            <p class="stage-subtitle">
+              Diseñamos y construimos herramientas digitales claras, elegantes y a la medida para resolver necesidades reales de tu negocio.
+            </p>
+            <div class="stage-cta-row">
+              <a href="#sistema-entrega" class="btn-primary">Explorar soluciones <span aria-hidden="true">→</span></a>
+              <a href="demo-sistema-ventas.html" class="stage-play-cta">
+                <span class="stage-play-icon" aria-hidden="true">▶</span>
+                <span>Ver demostración</span>
+              </a>
+            </div>
           </div>
-          <span class="spotlight-arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="developer-values">
-          <article class="developer-value">
-            <h2>Desarrollo a la medida</h2>
-            <p>Construimos plataformas web y aplicaciones móviles según las necesidades de cada proyecto.</p>
+
+          <ul class="stage-right-tags" aria-label="Principios de diseño">
+            <li>Moderno</li>
+            <li>Escalable</li>
+            <li>Funcional</li>
+            <li>A Medida</li>
+          </ul>
+        </div>
+
+        <!-- Bento Inferior de 3 Tarjetas -->
+        <div class="stage-bento-grid">
+          <!-- Tarjeta 1: Sistema Destacado (con selector 01 / 02) -->
+          <article class="bento-featured" aria-live="polite">
+            <div class="bento-thumb" id="featuredThumb">
+              <span class="bento-thumb-badge">Sistema destacado</span>
+              <div class="bento-thumb-graphic">
+                <div class="bento-mini-dots">
+                  <span>⌘</span>
+                  <span>◎</span>
+                </div>
+                <span class="bento-thumb-chip" aria-hidden="true">+</span>
+              </div>
+            </div>
+
+            <div class="bento-featured-body">
+              <div>
+                <div class="bento-featured-top">
+                  <h2 id="featuredTitle">Sistema de Entrega</h2>
+                  <span class="bento-counter" id="featuredCounter">01 / 02</span>
+                </div>
+                <p id="featuredDesc">Coordina pedidos, rutas y repartidores con seguimiento GPS y prueba de entrega digital.</p>
+                <a class="bento-featured-link" id="featuredLink" href="#sistema-entrega">Ver sistema →</a>
+              </div>
+
+              <div class="bento-featured-controls">
+                <div class="bento-indicators" aria-hidden="true">
+                  <span class="active" id="dot0"></span>
+                  <span id="dot1"></span>
+                </div>
+                <div class="bento-arrows">
+                  <button type="button" class="bento-arrow-btn" id="prevFeatured" aria-label="Sistema anterior">←</button>
+                  <button type="button" class="bento-arrow-btn primary" id="nextFeatured" aria-label="Siguiente sistema">→</button>
+                </div>
+              </div>
+            </div>
           </article>
-          <article class="developer-value">
-            <h2>Soluciones conectadas</h2>
-            <p>Integramos sistemas, datos y procesos para que el trabajo fluya de principio a fin.</p>
-          </article>
-          <article class="developer-value">
-            <h2>Enfoque práctico</h2>
-            <p>Nos enfocamos en crear herramientas sencillas de usar, confiables y listas para evolucionar.</p>
-          </article>
+
+          <!-- Tarjeta 2: Resumen Cristal -->
+          <div class="bento-metrics" aria-label="Capacidades principales">
+            <div class="bento-metric-item">
+              <svg class="bento-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>
+              <strong>Web & Apps</strong>
+              <span>A la medida</span>
+            </div>
+            <div class="bento-metric-item">
+              <svg class="bento-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <strong>Conectado</strong>
+              <span>GPS & Ventas</span>
+            </div>
+            <div class="bento-metric-item">
+              <svg class="bento-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <strong>1 a 1</strong>
+              <span>Trato directo</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Tarjeta Oscura Visión -->
+          <a class="bento-vision" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20de%20mi%20proyecto" target="_blank" rel="noopener noreferrer">
+            <div class="bento-vision-top">
+              <span class="bento-vision-orb" aria-hidden="true"></span>
+              <span class="bento-vision-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3>Haz Realidad<br>Tu Visión</h3>
+              <p>Creemos un sistema que se sienta hecho para tu negocio.</p>
+            </div>
+          </a>
         </div>
       </div>
     </section>
+
+    <!-- RESTO DE SECCIONES DE NOVASPHERE -->
     <section class="home-details" id="nosotros" aria-labelledby="about-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -580,6 +986,7 @@
         </div>
       </div>
     </section>
+
     <section class="home-details" id="servicios" aria-labelledby="services-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -621,12 +1028,13 @@
         </div>
       </div>
     </section>
-    <section class="home-details home-product-section" id="sistema-entrega" aria-labelledby="delivery-title">
+
+    <section class="home-details" id="sistema-entrega" aria-labelledby="delivery-title">
       <div class="home-container">
         <div class="home-section-heading">
           <span class="section-tag">Sistema de entrega</span>
           <h2 id="delivery-title">Cada entrega, conectada de principio a fin.</h2>
-          <p>Un centro de control para organizar pedidos, coordinar repartidores y conocer el estado de cada entrega sin salir de esta página.</p>
+          <p>Un centro de control para organizar pedidos, coordinar repartidores y conocer el estado de cada entrega.</p>
         </div>
         <div class="delivery-info-grid">
           <article class="delivery-info-card">
@@ -645,7 +1053,7 @@
             <p>Recibe asignaciones y registra resultados, firmas, fotografías o incidencias en cada visita.</p>
           </article>
         </div>
-        <div class="delivery-flow-grid" aria-label="Etapas del flujo de entrega">
+        <div class="delivery-flow-grid">
           <article class="delivery-flow-card"><span>01 / REGISTRO</span><h3>Crea las entregas</h3><p>Registra paquetes, destinatarios e instrucciones.</p></article>
           <article class="delivery-flow-card"><span>02 / ASIGNACIÓN</span><h3>Organiza rutas</h3><p>Asigna guías y recorridos a tu equipo de reparto.</p></article>
           <article class="delivery-flow-card"><span>03 / SEGUIMIENTO</span><h3>Consulta el avance</h3><p>Revisa ubicaciones y cambios de estado durante la operación.</p></article>
@@ -653,11 +1061,12 @@
         </div>
         <div class="home-product-cta">
           <p>Las funciones e integraciones se definen según las necesidades de cada operación.</p>
-          <a class="btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20del%20sistema%20de%20entregas&amp;body=Hola%2C%20quisiera%20conversar%20sobre%20el%20sistema%20de%20entregas." target="_blank" rel="noopener noreferrer">Hablemos del sistema <span aria-hidden="true">↗</span></a>
+          <a class="btn-primary" href="sistema-entrega.html">Ver detalle del sistema →</a>
         </div>
       </div>
     </section>
-    <section class="home-details home-product-section" id="como-trabajamos" aria-labelledby="work-title">
+
+    <section class="home-details" id="como-trabajamos" aria-labelledby="work-title">
       <div class="home-container">
         <div class="home-section-heading">
           <span class="section-tag">Cómo trabajamos</span>
@@ -670,17 +1079,14 @@
           <article class="work-process-card"><span>03 / CONSTRUIR</span><h3>Diseñamos y desarrollamos</h3><p>Trabajamos por etapas y compartimos avances para recibir comentarios a tiempo.</p></article>
           <article class="work-process-card"><span>04 / LANZAR</span><h3>Probamos y entregamos</h3><p>Revisamos las funciones acordadas y coordinamos la puesta en marcha y los siguientes pasos.</p></article>
         </div>
-        <div class="work-principles-grid">
+        <div class="work-principles-grid" style="margin-top:18px;">
           <article class="work-principle-card"><h3>Comunicación directa</h3><p>Compartimos avances, decisiones y dudas con claridad.</p></article>
           <article class="work-principle-card"><h3>Prioridades compartidas</h3><p>Nos enfocamos en lo que más valor aporta a tu operación.</p></article>
           <article class="work-principle-card"><h3>Expectativas transparentes</h3><p>Revisamos alcance, tiempos y costos antes de comenzar.</p></article>
         </div>
-        <div class="home-product-cta">
-          <p>¿Tienes una idea o un proceso que quieras mejorar? Conversemos sobre el siguiente paso.</p>
-          <a class="btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20de%20mi%20proyecto&amp;body=Hola%2C%20quisiera%20conversar%20sobre%20mi%20proyecto." target="_blank" rel="noopener noreferrer">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
     </section>
+
     <section class="home-details" id="resultados" aria-labelledby="outcomes-title">
       <div class="home-container">
         <div class="home-section-heading">
@@ -704,53 +1110,54 @@
         </div>
       </div>
     </section>
-    <section class="home-details visual-design-section" id="diseno" aria-labelledby="design-title">
+
+    <section class="home-details" id="diseno" aria-labelledby="design-title">
       <div class="home-container">
         <div class="home-section-heading">
           <span class="section-tag">Diseño a tu estilo</span>
           <h2 id="design-title">Una experiencia visual que se siente como tu marca.</h2>
-          <p>Definimos juntos colores, tipografías y componentes para que tu página o aplicación sea atractiva, clara y fácil de usar en celular y computadora.</p>
+          <p>Definimos juntos colores, tipografías y componentes para que tu página o aplicación sea atractiva, clara y fácil de usar.</p>
         </div>
         <div class="visual-style-grid">
           <article class="visual-style-card">
             <div class="style-preview light">
               <div class="preview-browser"><span></span><span></span><span></span></div>
-              <span class="preview-heading">Simple y profesional</span>
+              <span class="preview-heading">Editorial y cálido</span>
               <span class="preview-button">Conocer más</span>
             </div>
             <div class="style-card-copy">
-              <h3>Claro y minimalista</h3>
-              <p>Fondos limpios, azul y blanco, espacios amplios y navegación directa para transmitir confianza.</p>
-              <div class="palette-swatches" aria-label="Paleta azul, blanco y gris">
-                <span style="background:#2563eb"></span><span style="background:#ffffff"></span><span style="background:#cbd5e1"></span><span style="background:#172554"></span>
+              <h3>Minimalista y elegante</h3>
+              <p>Tonos arena, tipografía editorial y vidrio esmerilado para proyectar sofisticación y orden.</p>
+              <div class="palette-swatches">
+                <span style="background:#1e1b18"></span><span style="background:#8c6b43"></span><span style="background:#ede7de"></span><span style="background:#faf7f2"></span>
               </div>
             </div>
           </article>
           <article class="visual-style-card">
             <div class="style-preview vibrant">
               <div class="preview-browser"><span></span><span></span><span></span></div>
-              <span class="preview-heading">Hazlo memorable</span>
+              <span class="preview-heading">Contraste y carácter</span>
               <span class="preview-button">Empezar</span>
             </div>
             <div class="style-card-copy">
-              <h3>Colorido y dinámico</h3>
-              <p>Colores vivos, degradados y elementos gráficos para marcas que quieren destacar.</p>
-              <div class="palette-swatches" aria-label="Paleta morada, rosa y coral">
-                <span style="background:#4f46e5"></span><span style="background:#ec4899"></span><span style="background:#fb923c"></span><span style="background:#fef3c7"></span>
+              <h3>Moderno y expresivo</h3>
+              <p>Acentos profundos y contraste cuidado para marcas que buscan destacar con personalidad.</p>
+              <div class="palette-swatches">
+                <span style="background:#2d2620"></span><span style="background:#8c6b43"></span><span style="background:#c4a47c"></span><span style="background:#f5f1ea"></span>
               </div>
             </div>
           </article>
           <article class="visual-style-card">
             <div class="style-preview natural">
               <div class="preview-browser"><span></span><span></span><span></span></div>
-              <span class="preview-heading">Crece a tu ritmo</span>
+              <span class="preview-heading">Natural y cercano</span>
               <span class="preview-button">Descubrir</span>
             </div>
             <div class="style-card-copy">
-              <h3>Natural y cercano</h3>
-              <p>Verdes, tonos cálidos y formas suaves para una imagen humana, fresca y accesible.</p>
-              <div class="palette-swatches" aria-label="Paleta verde, crema y amarillo suave">
-                <span style="background:#15803d"></span><span style="background:#d1fae5"></span><span style="background:#fef3c7"></span><span style="background:#334155"></span>
+              <h3>Orgánico y funcional</h3>
+              <p>Verdes suaves, crema y formas redondeadas para una experiencia humana y cómoda.</p>
+              <div class="palette-swatches">
+                <span style="background:#2d4739"></span><span style="background:#dce6dc"></span><span style="background:#f4eee1"></span><span style="background:#57534e"></span>
               </div>
             </div>
           </article>
@@ -758,40 +1165,31 @@
         <div class="design-options">
           <article class="design-option">
             <h3>Páginas web con personalidad</h3>
-            <p>Desde una página promocional hasta un portal o panel administrativo, diseñamos la estructura, colores y componentes para tu público y tus objetivos.</p>
+            <p>Desde una página promocional hasta un portal o panel administrativo, diseñamos la estructura, colores y componentes para tus objetivos.</p>
           </article>
           <article class="design-option">
             <h3>Aplicaciones cómodas de usar</h3>
-            <p>Podemos crear interfaces móviles sencillas o completas, con navegación clara, formularios prácticos, notificaciones y opción de tema claro u oscuro.</p>
+            <p>Interfaces móviles claras y modernas, con navegación intuitiva, notificaciones y tema claro u oscuro.</p>
           </article>
         </div>
       </div>
     </section>
+
     <section class="home-details" id="costos" aria-labelledby="pricing-title">
       <div class="home-container">
         <div class="pricing-panel">
           <div>
             <span class="section-tag">Costos claros</span>
             <h2 id="pricing-title">Un precio pensado para tu proyecto.</h2>
-            <p>Por ahora no manejamos tarifas fijas publicadas. Cotizamos en dólares (USD) de acuerdo con el alcance, las funciones, las integraciones y el trabajo necesario. Cuéntanos tu idea y revisamos contigo una propuesta a tu medida.</p>
-            <div class="pricing-factors" aria-label="Factores que influyen en la cotización">
+            <p>Cotizamos en dólares (USD) de acuerdo con el alcance, las funciones, las integraciones y el trabajo necesario. Cuéntanos tu idea y revisamos contigo una propuesta a tu medida.</p>
+            <div class="pricing-factors">
               <span>Alcance y funciones</span>
               <span>Diseño y plataformas</span>
               <span>Integraciones</span>
               <span>Soporte requerido</span>
             </div>
           </div>
-          <a class="btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Cotizaci%C3%B3n%20de%20proyecto&amp;body=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n.%0A%0AMi%20idea%20o%20necesidad%3A%20" target="_blank" rel="noopener noreferrer">Solicitar cotización</a>
-        </div>
-      </div>
-    </section>
-    <section class="home-details home-cta" aria-labelledby="contact-title">
-      <div class="home-container">
-        <div class="home-section-heading">
-          <span class="section-tag">Empecemos</span>
-          <h2 id="contact-title">¿Tienes un reto que podamos resolver?</h2>
-          <p>Cuéntanos qué quieres mejorar. Conversemos sobre tus necesidades y las opciones para convertirlas en una solución digital.</p>
-          <a class="btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Hablemos%20de%20mi%20proyecto&amp;body=Hola%2C%20quisiera%20conversar%20sobre%20mi%20proyecto.%0A%0AMi%20idea%20o%20necesidad%3A%20" target="_blank" rel="noopener noreferrer">Hablemos de tu proyecto</a>
+          <a class="btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandrescruz7%40gmail.com&amp;su=Cotizaci%C3%B3n%20de%20proyecto" target="_blank" rel="noopener noreferrer">Solicitar cotización →</a>
         </div>
       </div>
     </section>
@@ -799,14 +1197,15 @@
 
   <footer class="developer-contact">
     <p>Somos NovaSphere, un equipo enfocado en crear soluciones de software útiles y a la medida.</p>
-    <p><a href="#sistema-entrega">Conoce nuestro sistema de entrega</a></p>
-    <p><a href="#como-trabajamos">Nuestra forma de trabajar</a></p>
+    <p><a href="sistema-entrega.html">Sistema de entrega</a> · <a href="sistema-ventas.html">Sistema de ventas</a> · <a href="#como-trabajamos">Cómo trabajamos</a></p>
     <p><a href="mailto:alexandrescruz7@gmail.com">Contacto: Alex · alexandrescruz7@gmail.com</a></p>
     <p>© 2026 NovaSphere · Desarrollo de sistemas</p>
   </footer>
+
   <script>
+    // Menú móvil
     const menuButton = document.getElementById('hamburger');
-    const menu = document.querySelector('.nav-links');
+    const menu = document.getElementById('main-nav');
     menuButton.addEventListener('click', () => {
       const expanded = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!expanded));
@@ -818,39 +1217,57 @@
         menuButton.setAttribute('aria-expanded', 'false');
       });
     });
+
+    // Tarjeta Bento Destacada (01 / 02 interactiva como en la referencia)
+    const featuredSystems = [
+      {
+        title: 'Sistema de Entrega',
+        counter: '01 / 02',
+        desc: 'Coordina pedidos, rutas y repartidores con seguimiento GPS y prueba de entrega digital.',
+        href: 'sistema-entrega.html'
+      },
+      {
+        title: 'NovaSphere Commerce',
+        counter: '02 / 02',
+        desc: 'Asistente de ventas conectado al catálogo para cotizar, verificar stock y cerrar pedidos.',
+        href: 'sistema-ventas.html'
+      }
+    ];
+    let currentFeatured = 0;
+    const renderFeatured = () => {
+      const item = featuredSystems[currentFeatured];
+      document.getElementById('featuredTitle').textContent = item.title;
+      document.getElementById('featuredCounter').textContent = item.counter;
+      document.getElementById('featuredDesc').textContent = item.desc;
+      document.getElementById('featuredLink').href = item.href;
+      document.getElementById('dot0').classList.toggle('active', currentFeatured === 0);
+      document.getElementById('dot1').classList.toggle('active', currentFeatured === 1);
+    };
+    document.getElementById('prevFeatured').addEventListener('click', () => {
+      currentFeatured = (currentFeatured - 1 + featuredSystems.length) % featuredSystems.length;
+      renderFeatured();
+    });
+    document.getElementById('nextFeatured').addEventListener('click', () => {
+      currentFeatured = (currentFeatured + 1) % featuredSystems.length;
+      renderFeatured();
+    });
+
+    // Resaltado activo en navegación
     const sectionLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
-    const sections = sectionLinks
-      .map((link) => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
+    const sections = sectionLinks.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
     function setActiveSection(id) {
       sectionLinks.forEach((link) => {
-        if (link.getAttribute('href') === `#${id}`) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
+        if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
     }
-    sectionLinks.forEach((link) => {
-      link.addEventListener('click', (event) => {
-        const section = document.querySelector(link.hash);
-        if (!section) return;
-        event.preventDefault();
-        history.pushState(null, '', link.hash);
-        setActiveSection(link.hash.slice(1));
-        section.scrollIntoView({ behavior: 'instant', block: 'start' });
-      });
-    });
-    if (location.hash) setActiveSection(location.hash.slice(1));
-    else setActiveSection('inicio');
     if ('IntersectionObserver' in window) {
-      const sectionObserver = new IntersectionObserver((entries) => {
-        const visibleSection = entries.find((entry) => entry.isIntersecting);
-        if (visibleSection) setActiveSection(visibleSection.target.id);
-      }, { rootMargin: '-20% 0px -70% 0px' });
-      sections.forEach((section) => sectionObserver.observe(section));
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible) setActiveSection(visible.target.id);
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      sections.forEach((s) => observer.observe(s));
     }
   </script>
-  <script src="promo-motion.js"></script>
 </body>
 </html>
